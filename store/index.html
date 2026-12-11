@@ -214,7 +214,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
     <p>Wireless earbuds, smart watches, fast chargers, power banks &amp; more. Real prices, honest deals, Cash on Delivery all over Pakistan.</p>
     <div class="cta-row">
       <a class="btn btn-white" href="#deals">Shop Lightning Deals</a>
-      <a class="btn btn-dark" href="#products">Browse all 142 products</a>
+      <a class="btn btn-dark" href="#products">Browse all products</a>
     </div>
   </div>
 </div>
@@ -255,7 +255,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 </section>
 
 <section id="products">
-  <div class="sec-head"><h2>All Products</h2><span class="sub" id="prodSub">142 mobile accessories</span></div>
+  <div class="sec-head"><h2>All Products</h2><span class="sub" id="prodSub">Earbuds · Smart Watches · Chargers & more</span></div>
   <div class="toolbar">
     <select id="sortSel" aria-label="Sort products">
       <option value="featured">Sort: Featured</option>
@@ -294,7 +294,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
     </div>
     <div>
       <b>Contact</b><br>
-      Email: almaslearnnow@gmail.com<br>
+      Email: prostdio.offical@gmail.com<br>
       Orders are confirmed by phone call.<br>
       No reviews yet — be the first to review!
     </div>
@@ -324,7 +324,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 <div class="toast" id="toast"></div>
 
 <script>
-const STORE = { deliveryFee: 250, freeAbove: 3000, orderEmail: 'almaslearnnow@gmail.com' };
+const STORE = { deliveryFee: 250, freeAbove: 3000, orderEmail: 'prostdio.offical@gmail.com' };
 const PROMOS = { WELCOME10: {kind:'percent', value:10, label:'10% off your order'}, FREESHIP: {kind:'freeship', min:1500, label:'Free delivery over Rs 1,500'} };
 let DATA = null, PRODUCTS = [], CATS = [];
 let activeCat = 'all', activeSort = 'featured', query = '';
@@ -374,7 +374,7 @@ function cardHTML(p){
       ${freeShip ? `<span class="ship">FREE delivery</span>` : `<span class="ship" style="color:var(--muted)">Delivery Rs 250 · Free over Rs 3,000</span>`}
       ${p.stock <= 8 ? `<span class="stock">Only ${p.stock} left</span>` : `<span class="sold">In stock</span>`}
       ${p.soldCount ? `<span class="sold">${Number(p.soldCount).toLocaleString('en-PK')}+ sold on Markaz</span>` : ''}
-      <button class="add-btn" data-add="${p.id}" ${p.stock<=0?'disabled':''}>Add to Cart</button>
+      <button class="add-btn" data-buynow="${p.id}" ${p.stock<=0?'disabled':''}>Buy Now</button>
     </div>
   </article>`;
 }
@@ -387,7 +387,7 @@ function imgFallback(img, id){
 window.imgFallback = imgFallback;
 
 function bindCards(root){
-  root.querySelectorAll('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(+b.dataset.add, 1); });
+  root.querySelectorAll('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(+b.dataset.add, 1); });   root.querySelectorAll('[data-buynow]').forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(+b.dataset.buynow, 1); openCart(); showCheckout(); });
   root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openProduct(+el.dataset.open));
 }
 
@@ -408,7 +408,7 @@ function renderGrid(){
   g.innerHTML = list.map(cardHTML).join('');
   $('#noResults').classList.toggle('hidden', list.length > 0);
   $('#prodCount').textContent = list.length + ' products';
-  $('#prodSub').textContent = activeCat === 'all' ? '142 mobile accessories' : (CATS.find(c => c.slug === activeCat)?.tagline || '');
+  $('#prodSub').textContent = activeCat === 'all' ? 'Earbuds · Smart Watches · Chargers & more' : (CATS.find(c => c.slug === activeCat)?.tagline || '');
   bindCards(g);
 }
 $('#searchInput').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
@@ -434,7 +434,7 @@ function renderDrop(){
       <div class="drop-mrp">${fmt(p.compareAtPkr)} &nbsp;·&nbsp; Save ${discPct(p)}%</div>
       <p>Deep bass, HD sound and a pocket charging case — this week's drop. ${p.soldCount ? Number(p.soldCount).toLocaleString('en-PK') + '+ sold on Markaz. ' : ''}Cash on Delivery available.</p>
       <div class="timer" style="margin:12px 0"><div><b id="fd-d">0</b><span>Days</span></div><div><b id="fd-h">00</b><span>Hours</span></div><div><b id="fd-m">00</b><span>Mins</span></div><div><b id="fd-s">00</b><span>Secs</span></div></div>
-      <button class="btn btn-white" data-add="${p.id}">Add to Cart — ${fmt(p.pricePkr)}</button>
+      <button class="btn btn-white" data-buynow="${p.id}">Buy Now — ${fmt(p.pricePkr)}</button>
     </div>`;
   bindCards($('#dropCard'));
 }
@@ -648,7 +648,7 @@ function openProduct(id){
     <p style="font-size:14px;line-height:1.65;margin-top:10px">${esc(p.description)}</p>
     <ul class="feat">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <p style="font-size:12.5px;color:var(--muted)">Category: ${esc(p.category)} · ${p.badge && p.badge.includes('Imported') ? 'Imported item — delivery in 7–21 days.' : 'Fast dispatch — local supplier.'} Cash on Delivery available.</p>
-    <button class="btn btn-orange" style="width:100%;margin-top:14px" data-add="${p.id}">Add to Cart — ${fmt(p.pricePkr)}</button>`;
+        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">       <h4 style="font-size:15px;margin-bottom:8px">Customer Reviews</h4>       ${(p.reviews && p.reviews.length) ? p.reviews.map(r => `<div style="margin-bottom:10px"><b style="font-size:13.5px">${esc(r.name)}</b> <span style="color:#f5a623">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><p style="font-size:13.5px;line-height:1.55;margin-top:2px">${esc(r.text)}</p></div>`).join('') : '<p style="font-size:13.5px;color:var(--muted)">No reviews yet — be the first to review this product.</p>'}       <form id="reviewForm" style="margin-top:10px">         <input class="f" id="rv-name" required placeholder="Your name" style="margin-bottom:8px">         <select class="f" id="rv-stars" style="margin-bottom:8px"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>         <textarea class="f" id="rv-text" rows="2" required placeholder="How was this product?"></textarea>         <button class="btn btn-dark" style="width:100%;margin-top:8px" type="submit" id="rv-btn">Submit Review</button>       </form>       <p id="rv-msg" style="font-size:13px;color:var(--green);font-weight:700;margin-top:8px"></p>     </div>     <button class="btn btn-orange" style="width:100%;margin-top:14px" data-buynow="${p.id}">Buy Now — ${fmt(p.pricePkr)}</button><button class="btn btn-outline" style="width:100%;margin-top:8px" data-add="${p.id}">Add to Cart</button>`;
   const modal = $('#productModal');
   modal.classList.add('open'); $('#overlay').classList.add('open');
   modal.querySelectorAll('[data-thumb]').forEach(t => t.onclick = () => {
@@ -656,7 +656,7 @@ function openProduct(id){
     modal.querySelectorAll('[data-thumb]').forEach(x => x.classList.remove('sel'));
     t.classList.add('sel');
   });
-  modal.querySelector('[data-add]').onclick = () => { addToCart(p.id, 1); closeAll(); openCart(); };
+  modal.querySelector('[data-add]').onclick = () => { addToCart(p.id, 1); closeAll(); openCart(); };   modal.querySelector('[data-buynow]').onclick = () => { addToCart(p.id, 1); closeAll(); openCart(); showCheckout(); };   modal.querySelector('#reviewForm').onsubmit = async e => {     e.preventDefault();     const btn = modal.querySelector('#rv-btn'); btn.disabled = true; btn.textContent = 'Sending…';     try {       const res = await fetch('https://formsubmit.co/ajax/' + STORE.orderEmail, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: 'New product review: ' + p.name, _template: 'table', _captcha: 'false', 'Product': p.name, 'Name': modal.querySelector('#rv-name').value.trim(), 'Stars': modal.querySelector('#rv-stars').value + ' / 5', 'Review': modal.querySelector('#rv-text').value.trim() }) });       modal.querySelector('#rv-msg').textContent = res.ok ? 'Thanks! Your review will appear after we check it.' : 'Could not send — please try again.';     } catch(err) { modal.querySelector('#rv-msg').textContent = 'Could not send — please try again.'; }     btn.disabled = false; btn.textContent = 'Submit Review';   };
   modal.querySelector('[data-close]').onclick = closeAll;
 }
 
