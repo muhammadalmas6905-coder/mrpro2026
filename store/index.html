@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Pakistan — Mobile Accessories Store | Earbuds, Smart Watches, Chargers & More</title>
+<meta name="description" content="Pro Pakistan — Pakistan's mobile accessories store. Wireless earbuds, headphones, smart watches, fast chargers, power banks, speakers & more. Cash on Delivery all over Pakistan. Free delivery over Rs 3,000.">
+<meta property="og:title" content="Pro Pakistan — Mobile Accessories Store">
+<meta property="og:description" content="Earbuds, smart watches, chargers, power banks & more. Cash on Delivery across Pakistan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<style>
+:root{--orange:#FF6A00;--orange-d:#E85D00;--ink:#141414;--muted:#6b6b6b;--line:#eee;--green:#0a8a3f;--red:#d92d20;--bg:#fff;--soft:#FFF4EC;--gold:#FFB800}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;padding-bottom:64px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+/* promo strip */
+.promo-strip{background:#141414;color:#fff;font-size:12.5px;text-align:center;padding:8px 10px;line-height:1.5}
+.promo-strip b{color:var(--gold)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.header-in{max-width:1200px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;letter-spacing:-.5px;white-space:nowrap}
+.logo .crown{width:30px;height:30px;flex:none}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.search{flex:1;display:flex;background:#f3f3f3;border-radius:999px;overflow:hidden;border:1px solid transparent}
+.search:focus-within{border-color:var(--orange);background:#fff}
+.search input{flex:1;border:0;outline:0;background:transparent;padding:11px 14px;font-size:14px;min-width:0}
+.search button{border:0;background:var(--orange);color:#fff;padding:0 16px;font-weight:700;font-size:13px}
+.cart-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cart-btn .count{position:absolute;top:-7px;right:-5px;background:var(--orange);color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+/* category chips */
+.cat-row{max-width:1200px;margin:0 auto;padding:12px 14px 4px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{opacity:.6;font-weight:500}
+/* hero */
+.hero{max-width:1200px;margin:12px auto 0;padding:0 14px}
+.hero-card{background:linear-gradient(120deg,#FF6A00,#FF8A00 55%,#FFB800);border-radius:18px;color:#fff;padding:26px 22px;position:relative;overflow:hidden}
+.hero-card h1{font-size:clamp(24px,4.5vw,38px);line-height:1.12;font-weight:900;letter-spacing:-.5px;max-width:640px}
+.hero-card p{margin-top:8px;font-size:14.5px;opacity:.95;max-width:560px;line-height:1.55}
+.hero-card .cta-row{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px}
+.btn-white{background:#fff;color:#141414}
+.btn-dark{background:#141414;color:#fff}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-outline{background:#fff;border:1.5px solid var(--orange);color:var(--orange)}
+.hero-card .sale-tape{position:absolute;right:-38px;top:18px;background:#141414;color:var(--gold);font-weight:800;font-size:12px;padding:7px 46px;transform:rotate(35deg);letter-spacing:1px}
+/* sections */
+section{max-width:1200px;margin:0 auto;padding:22px 14px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-head h2{font-size:20px;font-weight:900;letter-spacing:-.3px}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.flash-bar{background:#141414;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#fff}
+.flash-bar .tag{background:var(--orange);font-weight:900;font-size:13px;padding:6px 10px;border-radius:8px;letter-spacing:.5px}
+.flash-bar .ends{font-size:13px;color:#ddd}
+.timer{display:flex;gap:6px;margin-left:auto}
+.timer div{background:#262626;border-radius:8px;padding:7px 9px;text-align:center;min-width:46px}
+.timer b{display:block;font-size:17px;line-height:1}
+.timer span{font-size:10px;color:#aaa;text-transform:uppercase}
+/* rails & grids */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;scroll-snap-align:start}
+.rail .card{flex:0 0 168px}
+@media(min-width:640px){.rail .card{flex-basis:200px}}
+.card .img-wrap{position:relative;aspect-ratio:1/1;background:#fafafa;overflow:hidden}
+.card .img-wrap img{width:100%;height:100%;object-fit:cover}
+.card .img-wrap img:hover{transform:scale(1.04);transition:transform .3s}
+.off-badge{position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-weight:800;font-size:12px;padding:4px 7px;border-radius:7px}
+.import-badge{position:absolute;top:8px;right:8px;background:#141414;color:#fff;font-size:10.5px;padding:4px 7px;border-radius:7px;font-weight:700}
+.card .body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card h3{font-size:13.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.price{color:var(--orange);font-weight:900;font-size:18px}
+.mrp{color:var(--muted);text-decoration:line-through;font-size:13px}
+.ship{font-size:11.5px;color:var(--green);font-weight:700}
+.stock{font-size:12px;color:var(--red);font-weight:700}
+.sold{font-size:12px;color:var(--muted)}
+.add-btn{margin-top:auto;border:0;background:var(--orange);color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:10px 0;width:100%}
+.add-btn:hover{background:var(--orange-d)}
+.add-btn:disabled{background:#ccc;cursor:not-allowed}
+/* drop */
+.drop-card{background:linear-gradient(135deg,#141414,#2b2b2b);border-radius:18px;color:#fff;padding:20px;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.drop-card{grid-template-columns:220px 1fr;align-items:center}}
+.drop-card img{width:100%;border-radius:12px;background:#fff}
+.drop-card h3{font-size:19px;line-height:1.3}
+.drop-card .drop-price{color:var(--gold);font-size:26px;font-weight:900;margin:8px 0 2px}
+.drop-card .drop-mrp{color:#aaa;text-decoration:line-through;font-size:14px}
+.drop-card p{font-size:13.5px;color:#ddd;line-height:1.5;margin-top:6px}
+/* kits */
+.kit-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.kit-grid{grid-template-columns:repeat(3,1fr)}}
+.kit{border:1.5px solid #FFE0CC;background:var(--soft);border-radius:16px;padding:16px}
+.kit h3{font-size:16px}
+.kit ul{list-style:none;margin:10px 0;font-size:13.5px;line-height:1.9;color:#333}
+.kit ul li::before{content:"✓ ";color:var(--orange);font-weight:900}
+.kit .kit-total{font-size:15px}
+.kit .kit-total b{color:var(--orange);font-size:19px}
+.kit .kit-save{color:var(--green);font-weight:700;font-size:13px}
+/* build your kit */
+.byk{border:1px solid var(--line);border-radius:16px;padding:16px}
+.byk .pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:720px){.byk .pick-grid{grid-template-columns:repeat(3,1fr)}}
+.pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.pick.sel{border-color:var(--orange);background:var(--soft)}
+.pick img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}
+.pick .pn{font-size:12.5px;font-weight:600;line-height:1.3}
+.pick .pp{font-size:12.5px;color:var(--orange);font-weight:800}
+.byk-summary{margin-top:14px;background:#f7f7f7;border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.byk-summary b{font-size:17px}
+/* toolbar */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar select{border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:13px;background:#fff;font-weight:600}
+.toolbar .count{font-size:13px;color:var(--muted);margin-left:auto}
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+@media(min-width:720px){.trust{grid-template-columns:repeat(4,1fr)}}
+.trust div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.trust b{display:block;font-size:14px;margin-bottom:3px}
+.trust span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+/* footer */
+footer{max-width:1200px;margin:34px auto 0;padding:22px 14px 10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink)}
+footer .cols{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){footer .cols{grid-template-columns:2fr 1fr 1fr}}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:#fff;z-index:100;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.drawer-head{padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:17px}
+.x{border:0;background:#f3f3f3;width:32px;height:32px;border-radius:50%;font-size:16px}
+.drawer-body{flex:1;overflow-y:auto;padding:14px 16px}
+.drawer-foot{border-top:1px solid var(--line);padding:14px 16px}
+.freebar{height:9px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.freebar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.cart-item .ci-n{font-size:13.5px;font-weight:600;line-height:1.35}
+.cart-item .ci-p{color:var(--orange);font-weight:800;font-size:14px;margin-top:3px}
+.qty{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.qty button{border:0;background:#fff;width:28px;height:26px;font-size:15px;font-weight:800}
+.qty span{min-width:26px;text-align:center;font-size:13px;font-weight:700}
+.rm{border:0;background:none;color:var(--red);font-size:12px;margin-left:auto}
+.tot-row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.tot-row.grand{font-weight:900;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.tot-row .free{color:var(--green);font-weight:700}
+.promo-row{display:flex;gap:8px;margin:10px 0}
+.promo-row input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13px;outline:0}
+.promo-row button{border:0;background:#141414;color:#fff;border-radius:999px;padding:0 16px;font-weight:700;font-size:13px}
+.promo-msg{font-size:12.5px;margin:-4px 0 6px}
+.promo-msg.ok{color:var(--green);font-weight:700}.promo-msg.bad{color:var(--red);font-weight:700}
+label.f{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input.f,textarea.f,select.f{width:100%;border:1px solid #ddd;border-radius:10px;padding:11px 12px;font-size:14px;outline:0;font-family:inherit}
+input.f:focus,textarea.f:focus{border-color:var(--orange)}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:14px;line-height:1.6}
+/* product modal */
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal .sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;position:relative}
+@media(min-width:720px){.modal{align-items:center;padding:20px}.modal .sheet{border-radius:18px}}
+.modal .sheet-in{padding:16px}
+.gal-main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#fafafa}
+.gal-thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.gal-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:none}
+.gal-thumbs img.sel{border-color:var(--orange)}
+.feat{margin:10px 0;padding-left:18px;font-size:14px;line-height:1.8;color:#333}
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav button{border:0;background:none;font-size:11.5px;font-weight:700;color:#555;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 10px}
+.bottom-nav button svg{width:22px;height:22px}
+.bottom-nav button.active{color:var(--orange)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:#141414;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.success-box{text-align:center;padding:26px 10px}
+.success-box .tick{width:64px;height:64px;border-radius:50%;background:#e6f7ec;color:var(--green);font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.order-code{font-size:22px;font-weight:900;letter-spacing:1px;margin:8px 0}
+.note-box{background:#FFF8E6;border:1px solid #FFE1A1;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:14px;text-align:left}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="promo-strip">FREE delivery on orders over <b>Rs 3,000</b> &nbsp;•&nbsp; Use code <b>WELCOME10</b> for 10% OFF &nbsp;•&nbsp; <b>FREESHIP</b> = free delivery over Rs 1,500 &nbsp;•&nbsp; Cash on Delivery across Pakistan</div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="./" aria-label="Pro Pakistan home">
+      <svg class="crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg>
+      <span>Pro Pakistan<small>Mobile Accessories</small></span>
+    </a>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search earbuds, watches, chargers…" aria-label="Search products">
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+    <button class="cart-btn" id="cartBtn" type="button">Cart <span class="count" id="cartCount">0</span></button>
+  </div>
+  <div class="cat-row" id="catRow"></div>
+</header>
+
+<div class="hero">
+  <div class="hero-card">
+    <span class="sale-tape">MEGA SALE</span>
+    <h1>Pakistan's favourite mobile accessories — up to 35% OFF</h1>
+    <p>Wireless earbuds, smart watches, fast chargers, power banks &amp; more. Real prices, honest deals, Cash on Delivery all over Pakistan.</p>
+    <div class="cta-row">
+      <a class="btn btn-white" href="#deals">Shop Lightning Deals</a>
+      <a class="btn btn-dark" href="#products">Browse all 142 products</a>
+    </div>
+  </div>
+</div>
+
+<section id="deals">
+  <div class="flash-bar">
+    <span class="tag">⚡ LIGHTNING DEALS</span>
+    <span class="ends">Deals end at midnight (PKT)</span>
+    <div class="timer" id="flashTimer" aria-label="Time left for Lightning Deals">
+      <div><b id="ft-h">00</b><span>Hours</span></div>
+      <div><b id="ft-m">00</b><span>Mins</span></div>
+      <div><b id="ft-s">00</b><span>Secs</span></div>
+    </div>
+  </div>
+  <div class="rail" id="flashRail" style="margin-top:12px"></div>
+</section>
+
+<section id="drop">
+  <div class="sec-head"><h2>Friday Weekly Drop</h2><span class="sub">New deal every Friday, 8 PM PKT</span></div>
+  <div class="drop-card" id="dropCard"></div>
+</section>
+
+<section id="kits">
+  <div class="sec-head"><h2>Ready-Made Kits</h2><span class="sub">Bundle &amp; save an extra 5%</span></div>
+  <div class="kit-grid" id="kitGrid"></div>
+</section>
+
+<section id="buildkit">
+  <div class="sec-head"><h2>Build Your Kit</h2><span class="sub">Pick 3–6 accessories, get an extra 5% OFF</span></div>
+  <div class="byk">
+    <p style="font-size:13.5px;color:var(--muted)">Tap products to add them to your kit. Kit discount applies automatically at checkout.</p>
+    <div class="pick-grid" id="pickGrid"></div>
+    <div class="byk-summary">
+      <span id="bykSummary">Pick at least 3 items to build your kit.</span>
+      <button class="btn btn-orange" id="bykAdd" type="button" disabled>Add kit to cart</button>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="sec-head"><h2>All Products</h2><span class="sub" id="prodSub">142 mobile accessories</span></div>
+  <div class="toolbar">
+    <select id="sortSel" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="discount">Biggest Discount</option>
+      <option value="new">Newest First</option>
+    </select>
+    <span class="count" id="prodCount"></span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <div class="empty hidden" id="noResults">No products match your search. Try a different word — e.g. “earbuds”, “watch” or “charger”.</div>
+</section>
+
+<section>
+  <div class="trust">
+    <div><b>Cash on Delivery</b><span>Pay at your doorstep, anywhere in Pakistan.</span></div>
+    <div><b>Fast Dispatch</b><span>Local items ship quickly from our suppliers.</span></div>
+    <div><b>7-Day Easy Return</b><span>Damaged or different item? Easy return within 7 days.</span></div>
+    <div><b>Honest Prices</b><span>Real discounts only. Sold counts are supplier sales on Markaz.</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="cols">
+    <div>
+      <b>Pro Pakistan</b> — Mobile Accessories Store<br>
+      Earbuds, headphones, smart watches, chargers, power banks, speakers, cases, stands &amp; gaming gear. All prices in PKR. Cash on Delivery across Pakistan. Delivery Rs 250, free over Rs 3,000.
+    </div>
+    <div>
+      <b>Help</b><br>
+      <a href="#products">All products</a><br>
+      <a href="#kits">Ready-made kits</a><br>
+      <a href="#buildkit">Build Your Kit</a><br>
+      <a href="#" id="trackLink">Track my order</a>
+    </div>
+    <div>
+      <b>Contact</b><br>
+      Email: almaslearnnow@gmail.com<br>
+      Orders are confirmed by phone call.<br>
+      No reviews yet — be the first to review!
+    </div>
+  </div>
+  <p style="margin-top:16px">© 2026 Pro Pakistan · A store by MR PRO Digital Store (mrproofficial.online) · Prices include all taxes. Product photos are from the supplier listings.</p>
+</footer>
+
+<nav class="bottom-nav" aria-label="Store navigation">
+  <button type="button" data-nav="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/></svg>Home</button>
+  <button type="button" data-nav="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</button>
+  <button type="button" data-nav="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5h11.8L21.5 7H6"/></svg>Cart</button>
+  <button type="button" data-nav="track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Track Order</button>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="x" data-close type="button" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true">
+  <div class="sheet"><div class="sheet-in" id="modalBody"></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORE = { deliveryFee: 250, freeAbove: 3000, orderEmail: 'almaslearnnow@gmail.com' };
+const PROMOS = { WELCOME10: {kind:'percent', value:10, label:'10% off your order'}, FREESHIP: {kind:'freeship', min:1500, label:'Free delivery over Rs 1,500'} };
+let DATA = null, PRODUCTS = [], CATS = [];
+let activeCat = 'all', activeSort = 'featured', query = '';
+let cart = JSON.parse(localStorage.getItem('pp_cart') || '[]');
+let promo = JSON.parse(localStorage.getItem('pp_promo') || 'null');
+let bykSel = new Set();
+
+const $ = s => document.querySelector(s);
+const fmt = n => 'Rs ' + Number(n).toLocaleString('en-PK');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = id => PRODUCTS.find(p => p.id === id);
+const discPct = p => p.compareAtPkr ? Math.round((p.compareAtPkr - p.pricePkr) / p.compareAtPkr * 100) : 0;
+
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2200); }
+function saveCart(){ localStorage.setItem('pp_cart', JSON.stringify(cart)); renderCartCount(); }
+
+/* ---------- load ---------- */
+fetch('products.json').then(r => r.json()).then(d => {
+  DATA = d; PRODUCTS = d.products; CATS = d.categories;
+  renderCats(); renderFlash(); renderDrop(); renderKits(); renderPickGrid(); renderGrid(); renderCartCount(); startTimers();
+}).catch(() => { $('#productGrid').innerHTML = '<div class="empty">Could not load products. Please refresh the page.</div>'; });
+
+/* ---------- categories ---------- */
+function renderCats(){
+  const row = $('#catRow');
+  const total = PRODUCTS.length;
+  let h = `<button class="chip ${activeCat==='all'?'active':''}" data-cat="all">All <span class="n">${total}</span></button>`;
+  CATS.forEach(c => { h += `<button class="chip ${activeCat===c.slug?'active':''}" data-cat="${c.slug}">${esc(c.name)} <span class="n">${c.productCount}</span></button>`; });
+  row.innerHTML = h;
+  row.querySelectorAll('.chip').forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderGrid(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); });
+}
+
+/* ---------- cards ---------- */
+function cardHTML(p){
+  const off = discPct(p);
+  const freeShip = p.pricePkr >= 3000;
+  const imported = p.badge && p.badge.includes('Imported');
+  return `<article class="card">
+    <div class="img-wrap" data-open="${p.id}">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="imgFallback(this, ${p.id})">
+      ${off ? `<span class="off-badge">-${off}%</span>` : ''}
+      ${imported ? `<span class="import-badge">Imported · 7–21 days</span>` : ''}
+    </div>
+    <div class="body">
+      <h3 data-open="${p.id}" style="cursor:pointer">${esc(p.name)}</h3>
+      <div class="price-row"><span class="price">${fmt(p.pricePkr)}</span>${p.compareAtPkr ? `<span class="mrp">${fmt(p.compareAtPkr)}</span>` : ''}</div>
+      ${freeShip ? `<span class="ship">FREE delivery</span>` : `<span class="ship" style="color:var(--muted)">Delivery Rs 250 · Free over Rs 3,000</span>`}
+      ${p.stock <= 8 ? `<span class="stock">Only ${p.stock} left</span>` : `<span class="sold">In stock</span>`}
+      ${p.soldCount ? `<span class="sold">${Number(p.soldCount).toLocaleString('en-PK')}+ sold on Markaz</span>` : ''}
+      <button class="add-btn" data-add="${p.id}" ${p.stock<=0?'disabled':''}>Add to Cart</button>
+    </div>
+  </article>`;
+}
+function imgFallback(img, id){
+  const p = byId(id); if(!p) return;
+  const cur = img.getAttribute('src');
+  const next = p.images.find(u => u !== cur);
+  if(next) img.src = next; else img.style.visibility = 'hidden';
+}
+window.imgFallback = imgFallback;
+
+function bindCards(root){
+  root.querySelectorAll('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); addToCart(+b.dataset.add, 1); });
+  root.querySelectorAll('[data-open]').forEach(el => el.onclick = () => openProduct(+el.dataset.open));
+}
+
+/* ---------- grid / search / sort ---------- */
+function visibleProducts(){
+  let list = PRODUCTS.filter(p => (activeCat === 'all' || p.categorySlug === activeCat));
+  if(query){ const q = query.toLowerCase(); list = list.filter(p => (p.name + ' ' + p.category + ' ' + (p.description||'')).toLowerCase().includes(q)); }
+  if(activeSort === 'price-asc') list = [...list].sort((a,b) => a.pricePkr - b.pricePkr);
+  if(activeSort === 'price-desc') list = [...list].sort((a,b) => b.pricePkr - a.pricePkr);
+  if(activeSort === 'discount') list = [...list].sort((a,b) => discPct(b) - discPct(a));
+  if(activeSort === 'new') list = [...list].sort((a,b) => (b.isNew?1:0) - (a.isNew?1:0));
+  if(activeSort === 'featured') list = [...list].sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+  return list;
+}
+function renderGrid(){
+  const list = visibleProducts();
+  const g = $('#productGrid');
+  g.innerHTML = list.map(cardHTML).join('');
+  $('#noResults').classList.toggle('hidden', list.length > 0);
+  $('#prodCount').textContent = list.length + ' products';
+  $('#prodSub').textContent = activeCat === 'all' ? '142 mobile accessories' : (CATS.find(c => c.slug === activeCat)?.tagline || '');
+  bindCards(g);
+}
+$('#searchInput').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
+$('#searchBtn').onclick = () => { query = $('#searchInput').value.trim(); renderGrid(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); };
+$('#sortSel').onchange = e => { activeSort = e.target.value; renderGrid(); };
+
+/* ---------- flash deals ---------- */
+function renderFlash(){
+  const deals = PRODUCTS.filter(p => p.compareAtPkr).sort((a,b) => discPct(b) - discPct(a));
+  const rail = $('#flashRail');
+  rail.innerHTML = deals.map(cardHTML).join('');
+  bindCards(rail);
+}
+
+/* ---------- friday drop ---------- */
+function renderDrop(){
+  const p = byId(184); if(!p) return;
+  $('#dropCard').innerHTML = `
+    <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="imgFallback(this, ${p.id})">
+    <div>
+      <h3>${esc(p.name)}</h3>
+      <div class="drop-price">${fmt(p.pricePkr)}</div>
+      <div class="drop-mrp">${fmt(p.compareAtPkr)} &nbsp;·&nbsp; Save ${discPct(p)}%</div>
+      <p>Deep bass, HD sound and a pocket charging case — this week's drop. ${p.soldCount ? Number(p.soldCount).toLocaleString('en-PK') + '+ sold on Markaz. ' : ''}Cash on Delivery available.</p>
+      <div class="timer" style="margin:12px 0"><div><b id="fd-d">0</b><span>Days</span></div><div><b id="fd-h">00</b><span>Hours</span></div><div><b id="fd-m">00</b><span>Mins</span></div><div><b id="fd-s">00</b><span>Secs</span></div></div>
+      <button class="btn btn-white" data-add="${p.id}">Add to Cart — ${fmt(p.pricePkr)}</button>
+    </div>`;
+  bindCards($('#dropCard'));
+}
+
+/* ---------- kits ---------- */
+const KITS = [
+  { id:'kit-vlogging', name:'Vlogging Kit', items:[222,108,174], note:'K8 mic + selfie tripod + ring light — everything to start vlogging.' },
+  { id:'kit-gaming', name:'Gaming Kit', items:[94,178,176], note:'M10 gaming earbuds + wired gaming earphones + RGB phone cooler.' },
+  { id:'kit-study', name:'Study Kit', items:[112,143,101,93], note:'Metal stand + GaN fast charger + 240W cable + Air31 earbuds.' },
+];
+function kitPrice(k){ const sum = k.items.reduce((s,id) => s + (byId(id)?.pricePkr || 0), 0); return { sum, price: Math.round(sum * 0.95) }; }
+function renderKits(){
+  $('#kitGrid').innerHTML = KITS.map(k => {
+    const { sum, price } = kitPrice(k);
+    return `<div class="kit"><h3>${k.name}</h3>
+      <ul>${k.items.map(id => `<li>${esc(byId(id)?.name || '')}</li>`).join('')}</ul>
+      <p style="font-size:13px;color:var(--muted)">${k.note}</p>
+      <div class="kit-total" style="margin-top:10px"><span class="mrp">${fmt(sum)}</span> <b>${fmt(price)}</b> <span class="kit-save">Save 5%</span></div>
+      <button class="btn btn-orange" style="width:100%;margin-top:10px" data-kit="${k.id}">Add kit to cart</button>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('[data-kit]').forEach(b => b.onclick = () => {
+    const k = KITS.find(x => x.id === b.dataset.kit);
+    const { price } = kitPrice(k);
+    cart.push({ kind:'kit', id:k.id, name:k.name + ' (' + k.items.length + ' items)', price, qty:1, image: byId(k.items[0])?.image || '' });
+    saveCart(); renderCart(); toast(k.name + ' added to cart');
+  });
+}
+
+/* ---------- build your kit ---------- */
+function renderPickGrid(){
+  const picks = [...PRODUCTS].filter(p => p.featured || p.isNew).slice(0, 12);
+  $('#pickGrid').innerHTML = picks.map(p => `<div class="pick ${bykSel.has(p.id)?'sel':''}" data-pick="${p.id}">
+    <img src="${esc(p.image)}" alt="" loading="lazy" onerror="imgFallback(this, ${p.id})">
+    <div><div class="pn">${esc(p.name)}</div><div class="pp">${fmt(p.pricePkr)}</div></div></div>`).join('');
+  document.querySelectorAll('[data-pick]').forEach(el => el.onclick = () => {
+    const id = +el.dataset.pick;
+    if(bykSel.has(id)) bykSel.delete(id); else { if(bykSel.size >= 6){ toast('Pick up to 6 items for your kit'); return; } bykSel.add(id); }
+    renderPickGrid(); renderBykSummary();
+  });
+  renderBykSummary();
+}
+function renderBykSummary(){
+  const items = [...bykSel].map(byId).filter(Boolean);
+  const sum = items.reduce((s,p) => s + p.pricePkr, 0);
+  const price = Math.round(sum * 0.95);
+  $('#bykSummary').innerHTML = items.length < 3
+    ? `Pick at least 3 items to build your kit. <b>${items.length}/6 picked</b>`
+    : `${items.length} items · Total <span class="mrp">${fmt(sum)}</span> <b>${fmt(price)}</b> <span style="color:var(--green);font-weight:700">You save ${fmt(sum - price)} (5%)</span>`;
+  $('#bykAdd').disabled = items.length < 3;
+}
+$('#bykAdd').onclick = () => {
+  const items = [...bykSel].map(byId).filter(Boolean);
+  if(items.length < 3) return;
+  const sum = items.reduce((s,p) => s + p.pricePkr, 0);
+  const price = Math.round(sum * 0.95);
+  cart.push({ kind:'kit', id:'kit-custom-' + Date.now(), name:'Custom Kit (' + items.length + ' items)', price, qty:1, image: items[0].image });
+  bykSel.clear(); saveCart(); renderPickGrid(); renderCart(); toast('Your custom kit was added to cart');
+};
+
+/* ---------- cart ---------- */
+function addToCart(id, qty){
+  const p = byId(id); if(!p) return;
+  const line = cart.find(l => l.kind === 'product' && l.id === id);
+  if(line) line.qty = Math.min(line.qty + qty, p.stock);
+  else cart.push({ kind:'product', id, name:p.name, price:p.pricePkr, qty, image:p.image });
+  saveCart(); renderCart(); toast('Added to cart');
+}
+function renderCartCount(){ $('#cartCount').textContent = cart.reduce((s,l) => s + l.qty, 0); }
+function totals(){
+  const sub = cart.reduce((s,l) => s + l.price * l.qty, 0);
+  const qty = cart.reduce((s,l) => s + l.qty, 0);
+  let discount = 0, promoNote = '';
+  if(qty >= 2){ discount += Math.round(sub * 0.05); promoNote = 'Buy 2 Get Extra 5% OFF applied. '; }
+  if(promo?.code === 'WELCOME10'){ const d = Math.round((sub - discount) * 0.10); discount += d; promoNote += 'WELCOME10 (10% off) applied. '; }
+  const afterDisc = sub - discount;
+  let delivery = afterDisc >= STORE.freeAbove || afterDisc === 0 ? 0 : STORE.deliveryFee;
+  if(promo?.code === 'FREESHIP' && afterDisc >= 1500) delivery = 0;
+  return { sub, discount, delivery, total: afterDisc + delivery, afterDisc, qty, promoNote };
+}
+function renderCart(){
+  const body = $('#cartBody'), foot = $('#cartFoot');
+  if(!cart.length){
+    body.innerHTML = '<div class="empty">Your cart is empty.<br>Tap “Add to Cart” on any product to start shopping.</div>';
+    foot.innerHTML = '';
+    return;
+  }
+  body.innerHTML = cart.map((l,i) => `<div class="cart-item">
+    <img src="${esc(l.image)}" alt="" onerror="this.style.visibility='hidden'">
+    <div style="flex:1;min-width:0"><div class="ci-n">${esc(l.name)}</div><div class="ci-p">${fmt(l.price)}</div>
+      <span class="qty"><button type="button" data-dec="${i}">−</button><span>${l.qty}</span><button type="button" data-inc="${i}">+</button></span>
+    </div>
+    <div style="text-align:right"><b>${fmt(l.price * l.qty)}</b><br><button class="rm" type="button" data-rm="${i}">Remove</button></div>
+  </div>`).join('');
+  body.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { cart[+b.dataset.inc].qty++; saveCart(); renderCart(); });
+  body.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { const l = cart[+b.dataset.dec]; l.qty--; if(l.qty <= 0) cart.splice(+b.dataset.dec, 1); saveCart(); renderCart(); });
+  body.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { cart.splice(+b.dataset.rm, 1); saveCart(); renderCart(); });
+
+  const t = totals();
+  const remain = Math.max(0, STORE.freeAbove - t.afterDisc);
+  foot.innerHTML = `
+    <div style="font-size:13px">${remain > 0 ? `Add <b>${fmt(remain)}</b> more for FREE delivery` : `<b style="color:var(--green)">You unlocked FREE delivery!</b>`}</div>
+    <div class="freebar"><i style="width:${Math.min(100, t.afterDisc / STORE.freeAbove * 100)}%"></i></div>
+    <div class="promo-row"><input id="promoInput" placeholder="Promo code (WELCOME10 / FREESHIP)" value="${promo ? esc(promo.code) : ''}"><button type="button" id="promoApply">Apply</button></div>
+    <div class="promo-msg ${promo ? 'ok' : ''}" id="promoMsg">${promo ? promo.code + ' applied. ' : ''}${esc(t.promoNote)}</div>
+    <div class="tot-row"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+    ${t.discount ? `<div class="tot-row"><span>Discount</span><span style="color:var(--green)">− ${fmt(t.discount)}</span></div>` : ''}
+    <div class="tot-row"><span>Delivery (COD)</span><span class="${t.delivery === 0 ? 'free' : ''}">${t.delivery === 0 ? 'FREE' : fmt(t.delivery)}</span></div>
+    <div class="tot-row grand"><span>Total</span><span>${fmt(t.total)}</span></div>
+    <button class="btn btn-orange" id="checkoutBtn" style="width:100%;margin-top:12px">Checkout — Cash on Delivery</button>`;
+  $('#promoApply').onclick = () => {
+    const code = $('#promoInput').value.trim().toUpperCase();
+    const msg = $('#promoMsg');
+    if(PROMOS[code]){ promo = { code }; localStorage.setItem('pp_promo', JSON.stringify(promo)); msg.textContent = code + ' applied — ' + PROMOS[code].label; msg.className = 'promo-msg ok'; }
+    else { msg.textContent = 'That code is not valid. Try WELCOME10 or FREESHIP.'; msg.className = 'promo-msg bad'; }
+    renderCart();
+  };
+  $('#checkoutBtn').onclick = showCheckout;
+}
+
+/* ---------- checkout ---------- */
+function showCheckout(){
+  const t = totals();
+  if(!cart.length) return;
+  const itemsText = cart.map(l => `${l.qty} × ${l.name} — ${fmt(l.price * l.qty)}`).join('\n');
+  $('#cartBody').innerHTML = `
+    <h3 style="margin-bottom:4px">Checkout — Cash on Delivery</h3>
+    <p style="font-size:13px;color:var(--muted);line-height:1.55">Pay in cash when your order arrives. We will call you to confirm the order.</p>
+    <form id="orderForm">
+      <label class="f" for="f-name">Full name *</label><input class="f" id="f-name" required autocomplete="name" placeholder="e.g. Ahmed Ali">
+      <label class="f" for="f-phone">Mobile number *</label><input class="f" id="f-phone" required inputmode="tel" placeholder="03XX-XXXXXXX">
+      <label class="f" for="f-address">Full address *</label><textarea class="f" id="f-address" rows="2" required placeholder="House, street, area"></textarea>
+      <label class="f" for="f-city">City *</label><input class="f" id="f-city" required placeholder="e.g. Lahore">
+      <label class="f" for="f-note">Note (optional)</label><input class="f" id="f-note" placeholder="Anything we should know?">
+      <div style="margin-top:14px">
+        <div class="tot-row"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+        ${t.discount ? `<div class="tot-row"><span>Discount</span><span style="color:var(--green)">− ${fmt(t.discount)}</span></div>` : ''}
+        <div class="tot-row"><span>Delivery</span><span>${t.delivery === 0 ? 'FREE' : fmt(t.delivery)}</span></div>
+        <div class="tot-row grand"><span>Total (COD)</span><span>${fmt(t.total)}</span></div>
+      </div>
+      <button class="btn btn-orange" style="width:100%;margin-top:14px" type="submit" id="placeBtn">Place Order — ${fmt(t.total)}</button>
+      <button class="btn btn-outline" style="width:100%;margin-top:8px" type="button" id="backBtn">← Back to cart</button>
+    </form>`;
+  $('#cartFoot').innerHTML = '';
+  $('#backBtn').onclick = renderCart;
+  $('#orderForm').onsubmit = e => { e.preventDefault(); placeOrder(itemsText); };
+}
+async function placeOrder(itemsText){
+  const btn = $('#placeBtn'); btn.disabled = true; btn.textContent = 'Placing your order…';
+  const t = totals();
+  const orders = JSON.parse(localStorage.getItem('pp_orders') || '[]');
+  const code = 'PP-' + (1001 + orders.length);
+  const order = {
+    code,
+    name: $('#f-name').value.trim(), phone: $('#f-phone').value.trim(),
+    address: $('#f-address').value.trim(), city: $('#f-city').value.trim(),
+    note: $('#f-note').value.trim(), items: cart.map(l => ({ name: l.name, qty: l.qty, price: l.price })),
+    subtotal: t.sub, discount: t.discount, delivery: t.delivery, total: t.total,
+    promo: promo?.code || '', placedAt: new Date().toISOString(), status: 'Order placed'
+  };
+  let emailed = false;
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/' + STORE.orderEmail, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'New Pro Pakistan Order ' + code + ' — ' + fmt(t.total),
+        _template: 'table', _captcha: 'false',
+        'Order Code': code, 'Customer': order.name, 'Phone': order.phone,
+        'Address': order.address + ', ' + order.city, 'Note': order.note || '-',
+        'Items': itemsText, 'Subtotal': fmt(t.sub), 'Discount': fmt(t.discount),
+        'Delivery': t.delivery === 0 ? 'FREE' : fmt(t.delivery), 'TOTAL (COD)': fmt(t.total),
+        'Promo': order.promo || '-'
+      })
+    });
+    emailed = res.ok;
+  } catch(e) { emailed = false; }
+  orders.push(order);
+  localStorage.setItem('pp_orders', JSON.stringify(orders));
+  cart = []; promo = null; localStorage.setItem('pp_cart', '[]'); localStorage.removeItem('pp_promo');
+  renderCartCount();
+  $('#cartBody').innerHTML = `<div class="success-box">
+    <div class="tick">✓</div>
+    <h3>Order placed!</h3>
+    <div class="order-code">${code}</div>
+    <p style="font-size:14px;line-height:1.6;color:#333">Thank you, ${esc(order.name)}! Your order total is <b>${fmt(t.total)}</b> — pay in cash on delivery.<br>We will call <b>${esc(order.phone)}</b> to confirm your order.</p>
+    ${emailed ? '' : `<div class="note-box"><b>Keep your order code safe:</b> ${code}. If we do not call within 24 hours, please email us at ${STORE.orderEmail} with this code.</div>`}
+    <button class="btn btn-dark" style="margin-top:16px" type="button" id="copyOrder">Copy order details</button>
+    <button class="btn btn-outline" style="margin-top:8px" type="button" data-close>Continue shopping</button>
+  </div>`;
+  $('#cartFoot').innerHTML = '';
+  $('#copyOrder').onclick = () => {
+    const txt = `Pro Pakistan Order ${code}\nName: ${order.name}\nPhone: ${order.phone}\nAddress: ${order.address}, ${order.city}\n\n${itemsText}\nSubtotal: ${fmt(t.sub)}\nDiscount: ${fmt(t.discount)}\nDelivery: ${t.delivery === 0 ? 'FREE' : fmt(t.delivery)}\nTOTAL (COD): ${fmt(t.total)}`;
+    navigator.clipboard?.writeText(txt).then(() => toast('Order details copied'));
+  };
+  document.querySelectorAll('#cartBody [data-close]').forEach(b => b.onclick = closeAll);
+}
+
+/* ---------- product modal ---------- */
+function openProduct(id){
+  const p = byId(id); if(!p) return;
+  const off = discPct(p);
+  $('#modalBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <h3 style="font-size:18px;line-height:1.35">${esc(p.name)}</h3>
+      <button class="x" data-close type="button" aria-label="Close">✕</button>
+    </div>
+    <img class="gal-main" id="galMain" src="${esc(p.image)}" alt="${esc(p.name)}" style="margin-top:12px" onerror="imgFallback(this, ${p.id})">
+    <div class="gal-thumbs">${p.images.map((u,i) => `<img src="${esc(u)}" class="${i===0?'sel':''}" data-thumb="${i}" alt="Photo ${i+1}" loading="lazy" onerror="this.remove()">`).join('')}</div>
+    <div class="price-row" style="margin-top:12px"><span class="price" style="font-size:24px">${fmt(p.pricePkr)}</span>${p.compareAtPkr ? `<span class="mrp" style="font-size:16px">${fmt(p.compareAtPkr)}</span>${off ? `<span class="off-badge" style="position:static">-${off}%</span>` : ''}` : ''}</div>
+    <p style="font-size:13.5px;margin-top:8px">${p.stock <= 8 ? `<span class="stock">Only ${p.stock} left — order soon</span>` : '<span style="color:var(--green);font-weight:700">In stock</span>'} &nbsp;·&nbsp; ${p.soldCount ? `<span style="color:var(--muted)">${Number(p.soldCount).toLocaleString('en-PK')}+ sold on Markaz</span>` : '<span style="color:var(--muted)">No reviews yet</span>'}</p>
+    <p style="font-size:14px;line-height:1.65;margin-top:10px">${esc(p.description)}</p>
+    <ul class="feat">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+    <p style="font-size:12.5px;color:var(--muted)">Category: ${esc(p.category)} · ${p.badge && p.badge.includes('Imported') ? 'Imported item — delivery in 7–21 days.' : 'Fast dispatch — local supplier.'} Cash on Delivery available.</p>
+    <button class="btn btn-orange" style="width:100%;margin-top:14px" data-add="${p.id}">Add to Cart — ${fmt(p.pricePkr)}</button>`;
+  const modal = $('#productModal');
+  modal.classList.add('open'); $('#overlay').classList.add('open');
+  modal.querySelectorAll('[data-thumb]').forEach(t => t.onclick = () => {
+    $('#galMain').src = p.images[+t.dataset.thumb];
+    modal.querySelectorAll('[data-thumb]').forEach(x => x.classList.remove('sel'));
+    t.classList.add('sel');
+  });
+  modal.querySelector('[data-add]').onclick = () => { addToCart(p.id, 1); closeAll(); openCart(); };
+  modal.querySelector('[data-close]').onclick = closeAll;
+}
+
+/* ---------- drawer / overlay / nav ---------- */
+function openCart(){ renderCart(); $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); }
+function closeAll(){ $('#cartDrawer').classList.remove('open'); $('#productModal').classList.remove('open'); $('#overlay').classList.remove('open'); }
+$('#cartBtn').onclick = openCart;
+$('#overlay').onclick = closeAll;
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeAll(); });
+document.querySelectorAll('.bottom-nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bottom-nav button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const nav = b.dataset.nav;
+  if(nav === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+  if(nav === 'cats') document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  if(nav === 'cart') openCart();
+  if(nav === 'track') showTrack();
+});
+$('#trackLink').onclick = e => { e.preventDefault(); showTrack(); };
+function showTrack(){
+  const orders = JSON.parse(localStorage.getItem('pp_orders') || '[]');
+  openCart();
+  $('#cartBody').innerHTML = orders.length ? `<h3 style="margin-bottom:10px">My Orders</h3>` + orders.map(o => `
+    <div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between"><b>${o.code}</b><span style="color:var(--green);font-weight:700">${esc(o.status)}</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">${o.items.length} item(s) · Total ${fmt(o.total)} · ${esc(o.city)}</div>
+      <div style="font-size:13px;margin-top:4px">${o.items.map(i => esc(i.qty + ' × ' + i.name)).join('<br>')}</div>
+    </div>`).join('') : '<div class="empty">No orders placed from this device yet.<br>Your order code (e.g. PP-1001) will appear here after you order.</div>';
+  $('#cartFoot').innerHTML = '';
+}
+
+/* ---------- timers (Asia/Karachi = UTC+5, no DST) ---------- */
+function nextMidnightPKT(){
+  const now = Date.now();
+  const d = new Date(now);
+  let end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 19, 0, 0);
+  if(now >= end) end += 86400000;
+  return end;
+}
+function nextFriday8pmPKT(){
+  const now = Date.now();
+  const d = new Date(now);
+  let day = d.getUTCDay(); // 0 Sun .. 5 Fri
+  let add = (5 - day + 7) % 7;
+  let end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + add, 15, 0, 0);
+  if(now >= end) end += 7 * 86400000;
+  return end;
+}
+function startTimers(){
+  function tick(){
+    let ms = Math.max(0, nextMidnightPKT() - Date.now());
+    const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
+    const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = String(v).padStart(2, '0'); };
+    set('ft-h', h); set('ft-m', m); set('ft-s', s);
+    ms = Math.max(0, nextFriday8pmPKT() - Date.now());
+    const dd = Math.floor(ms / 86400000);
+    set('fd-d', dd); set('fd-h', Math.floor(ms % 86400000 / 3600000)); set('fd-m', Math.floor(ms % 3600000 / 60000)); set('fd-s', Math.floor(ms % 60000 / 1000));
+  }
+  tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
