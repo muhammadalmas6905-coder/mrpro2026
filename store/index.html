@@ -342,7 +342,7 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 function saveCart(){ localStorage.setItem('pp_cart', JSON.stringify(cart)); renderCartCount(); }
 
 /* ---------- load ---------- */
-fetch('products.json').then(r => r.json()).then(d => {
+fetch('/store/products.json').then(r => r.json()).then(d => {
   DATA = d; PRODUCTS = d.products; CATS = d.categories;
   renderCats(); renderFlash(); renderDrop(); renderKits(); renderPickGrid(); renderGrid(); renderCartCount(); startTimers();
 }).catch(() => { $('#productGrid').innerHTML = '<div class="empty">Could not load products. Please refresh the page.</div>'; });
