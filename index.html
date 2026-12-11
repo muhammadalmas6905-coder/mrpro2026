@@ -714,7 +714,7 @@
     .sticky-bar .sb-ghost{background:var(--surface2); color:var(--ink); border:1px solid var(--line)}
     footer{padding-bottom:150px}
   }
-</style>
+@keyframes storeGlow{0%,100%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 0 rgba(246,196,83,.55)}50%{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 18px rgba(246,196,83,0)}}.store-promo{animation:storeGlow 2.6s ease-in-out infinite;transition:transform .35s ease}.store-promo:hover{transform:translateY(-5px) scale(1.01)}.store-cta{transition:transform .25s ease,box-shadow .25s ease}.store-cta:hover{transform:scale(1.08);box-shadow:0 12px 26px rgba(246,196,83,.65)}</style>
 </head>
 <body>
 
@@ -852,7 +852,7 @@
   </div></div>
 
   <!-- SERVICES -->
-  <section style="background:linear-gradient(135deg,#f6c453,#d4a017);color:#111;padding:28px 20px;text-align:center;border-radius:16px;margin:24px auto;max-width:1100px" aria-label="MR PRO Store"><h2 style="margin:0 0 8px;font-size:28px;color:#111">Visit the MR PRO Store</h2><p style="margin:0 0 16px;color:#222;font-size:17px">Shop mobile accessories — earbuds, smart watches, chargers &amp; more. COD available.</p><a href="/store" style="display:inline-block;background:#111;color:#f6c453;padding:12px 28px;border-radius:999px;font-weight:700;text-decoration:none">Shop the Store</a></section><section id="services">
+  <section class="store-promo" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#111 0%,#1c1c1c 45%,#f6c453 130%);border:2px solid #f6c453;border-radius:20px;padding:36px 24px;text-align:center;margin:28px auto;max-width:1100px" aria-label="MR PRO Store"><span style="display:inline-block;background:#f6c453;color:#111;font-weight:800;letter-spacing:1px;padding:6px 16px;border-radius:999px;font-size:14px;margin-bottom:14px">⚡ LIGHTNING DEALS — BEST PRICES IN PAKISTAN</span><h2 style="margin:0 0 10px;font-size:34px;color:#fff">Visit the MR PRO Store</h2><p style="margin:0 0 8px;color:#f6c453;font-size:19px;font-weight:700">Earbuds • Smart Watches • Chargers • Accessories</p><p style="margin:0 0 20px;color:#ddd;font-size:16px">Shop mobile accessories — earbuds, smart watches, chargers &amp; more. COD available across Pakistan.</p><a href="/store" class="store-cta" style="display:inline-block;background:linear-gradient(135deg,#f6c453,#d4a017);color:#111;padding:15px 42px;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 8px 20px rgba(246,196,83,.45)">Shop Now →</a><p style="margin:14px 0 0;color:#aaa;font-size:13px">Limited-time deals • Cash on Delivery • Fast nationwide delivery</p></section><section id="services">
     <div class="wrap">
       <div class="sec-head center reveal">
         <span class="label" data-i18n="svc_label">What we do</span>
