@@ -351,7 +351,7 @@ fetch('/store/products.json').then(r => r.json()).then(d => {
 function renderCats(){
   const row = $('#catRow');
   const total = PRODUCTS.length;
-  let h = `<button class="chip ${activeCat==='all'?'active':''}" data-cat="all">All <span class="n">${total}</span></button>`;
+  let h = `<button class="chip ${activeCat==='all'?'active':''}" data-cat="all">All</button>`;
   CATS.forEach(c => { h += `<button class="chip ${activeCat===c.slug?'active':''}" data-cat="${c.slug}">${esc(c.name)} <span class="n">${c.productCount}</span></button>`; });
   row.innerHTML = h;
   row.querySelectorAll('.chip').forEach(b => b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderGrid(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); });
@@ -407,7 +407,7 @@ function renderGrid(){
   const g = $('#productGrid');
   g.innerHTML = list.map(cardHTML).join('');
   $('#noResults').classList.toggle('hidden', list.length > 0);
-  $('#prodCount').textContent = list.length + ' products';
+  $('#prodCount').textContent = '';
   $('#prodSub').textContent = activeCat === 'all' ? 'Earbuds · Smart Watches · Chargers & more' : (CATS.find(c => c.slug === activeCat)?.tagline || '');
   bindCards(g);
 }
