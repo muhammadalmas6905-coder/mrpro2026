@@ -1476,7 +1476,17 @@ function openProduct(id){
         <button class="btn btn-dark" style="width:100%;margin-top:8px" type="submit" id="rv-btn">Submit Review</button>
       </form>
       <p id="rv-msg" style="font-size:13px;color:var(--green);font-weight:700;margin-top:8px"></p>
-    </div>` : ''}
+    </div>` : `<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+      <h4 style="font-size:15px;margin-bottom:8px">Customer Reviews</h4>
+      <div class="first-review"><b>Be the first to review this product</b><p>No reviews yet — share your experience after your order arrives.</p></div>
+      <form id="reviewForm" style="margin-top:10px">
+        <input class="f" id="rv-name" required placeholder="Your name" aria-label="Your name" style="margin-bottom:8px">
+        <select class="f" id="rv-stars" aria-label="Star rating" style="margin-bottom:8px"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
+        <textarea class="f" id="rv-text" rows="2" required placeholder="How was this product?" aria-label="Your review"></textarea>
+        <button class="btn btn-dark" style="width:100%;margin-top:8px" type="submit" id="rv-btn">Submit Review</button>
+      </form>
+      <p id="rv-msg" style="font-size:13px;color:var(--green);font-weight:700;margin-top:8px"></p>
+    </div>`}
     <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
       <h4 style="font-size:15px;margin-bottom:8px">Questions &amp; Answers</h4>
       ${(p.qa && p.qa.length) ? p.qa.map(q => `<div class="qa-item"><p style="font-size:13.5px;line-height:1.55"><b>Q:</b> ${esc(q.q)}</p><p style="font-size:13.5px;line-height:1.55;margin-top:3px"><b>A:</b> ${esc(q.a)}</p><p style="font-size:12px;color:var(--muted);margin-top:3px">Asked by ${esc(q.by || 'a customer')}</p></div>`).join('') : '<p style="font-size:13.5px;color:var(--muted)">No questions yet — ask the first one.</p>'}
