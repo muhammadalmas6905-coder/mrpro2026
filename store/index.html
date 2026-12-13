@@ -939,12 +939,14 @@ function stockBarHTML(p){
 }
 function cardHTML(p, opts){
   const showStockBar = opts && typeof opts === 'object' && opts.stockBar;
+  const idx = (typeof opts === 'number') ? opts : (opts && typeof opts === 'object' && typeof opts.index === 'number' ? opts.index : 99);
+  const imgLoad = idx < 6 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   const off = discPct(p);
   const freeShip = p.pricePkr >= 3000;
   const imported = p.badge && p.badge.includes('Imported');
   return `<article class="card">
     <div class="img-wrap" data-open="${p.id}">
-      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="imgFallback(this, ${p.id})">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" ${imgLoad} decoding="async" onerror="imgFallback(this, ${p.id})">
       <button class="wish-btn ${wish.has(p.id)?'on':''}" data-wish="${p.id}" type="button" aria-label="Save to wishlist">♥</button>
       ${(off || p.isNew) ? `<span class="card-badges">${off ? `<span class="off-badge">-${off}%</span>` : ''}${p.isNew ? `<span class="new-badge">NEW</span>` : ''}</span>` : ''}
       ${imported ? `<span class="import-badge">Imported · 7–21 days</span>` : ''}
