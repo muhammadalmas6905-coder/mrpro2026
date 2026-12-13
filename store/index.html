@@ -691,7 +691,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
     <div><b>Cash on Delivery</b><span>Pay at your doorstep, anywhere in Pakistan.</span></div>
     <div><b>Fast Dispatch</b><span>Local items ship quickly from our suppliers.</span></div>
     <div><b>7-Day Easy Return</b><span>Damaged or different item? Easy return within 7 days.</span></div>
-    <div><b>Honest Prices</b><span>Real discounts only. Sold counts are supplier sales on Markaz.</span></div>
+    <div><b>Honest Prices</b><span>Real discounts only. Sold counts are supplier sales.</span></div>
   </div>
 </section>
 
@@ -1093,7 +1093,7 @@ function renderDrop(){
       <h3>${esc(p.name)}</h3>
       <div class="drop-price">${fmt(p.pricePkr)}</div>
       <div class="drop-mrp">${fmt(p.compareAtPkr)} &nbsp;·&nbsp; Save ${discPct(p)}%</div>
-      <p>Deep bass, HD sound and a pocket charging case — this week's drop. ${p.soldCount ? Number(p.soldCount).toLocaleString('en-PK') + '+ sold on Markaz. ' : ''}Cash on Delivery available.</p>
+      <p>Deep bass, HD sound and a pocket charging case — this week's drop. ${p.soldCount ? Number(p.soldCount).toLocaleString('en-PK') + '+ sold. ' : ''}Cash on Delivery available.</p>
       <div class="timer" style="margin:12px 0"><div><b id="fd-d">0</b><span>Days</span></div><div><b id="fd-h">00</b><span>Hours</span></div><div><b id="fd-m">00</b><span>Mins</span></div><div><b id="fd-s">00</b><span>Secs</span></div></div>
       <button class="btn btn-white" data-buynow="${p.id}">Buy Now — ${fmt(p.pricePkr)}</button>
     </div>`;
