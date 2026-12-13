@@ -1068,7 +1068,7 @@
       <span class="ss-badge">MR PRO STORE — 176 PRODUCTS, CASH ON DELIVERY</span>
       <h2>Shop the Best Mobile Accessories in Pakistan</h2>
       <p class="ss-sub">Earbuds • Smart Watches • Chargers • Power Banks • Speakers &amp; more — Cash on Delivery across Pakistan.</p>
-      <!-- WAVE 2 — live search: with JS it suggests real products (12 featured on this page, then the full 174-product catalog); without JS the form simply goes to /store -->
+      <!-- WAVE 2 — live search: with JS it suggests real products (12 featured on this page, then the full 176-product catalog); without JS the form simply goes to /store -->
       <form class="ss-search" id="ssSearchForm" action="/store" role="search" aria-label="Search the MR PRO Store">
         <input id="ssSearchInput" type="search" placeholder="Search earbuds, watches, chargers…" aria-label="Search products" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="ssSuggest" aria-autocomplete="list">
         <button type="submit">Search</button>
@@ -1082,8 +1082,8 @@
     </div>
     <div class="ss-dots" id="ssDots" aria-hidden="true"></div>
     <div class="ss-cats" aria-label="Shop by category">
-      <a class="ss-cat" href="/store"><span class="ss-cat-ico">🎧</span><span class="ss-cat-name">Earbuds</span><span class="ss-cat-n">40 products</span></a>
-      <a class="ss-cat" href="/store"><span class="ss-cat-ico">⌚</span><span class="ss-cat-name">Smart Watches</span><span class="ss-cat-n">25 products</span></a>
+      <a class="ss-cat" href="/store"><span class="ss-cat-ico">🎧</span><span class="ss-cat-name">Earbuds</span><span class="ss-cat-n">41 products</span></a>
+      <a class="ss-cat" href="/store"><span class="ss-cat-ico">⌚</span><span class="ss-cat-name">Smart Watches</span><span class="ss-cat-n">26 products</span></a>
       <a class="ss-cat" href="/store"><span class="ss-cat-ico">🔋</span><span class="ss-cat-name">Chargers &amp; Power Banks</span><span class="ss-cat-n">42 products</span></a>
       <a class="ss-cat" href="/store"><span class="ss-cat-ico">🎵</span><span class="ss-cat-name">Headphones</span><span class="ss-cat-n">12 products</span></a>
       <a class="ss-cat" href="/store"><span class="ss-cat-ico">🔊</span><span class="ss-cat-name">Bluetooth Speakers</span><span class="ss-cat-n">12 products</span></a>
@@ -1091,7 +1091,7 @@
     </div>
     <a href="/store" class="ss-cta">Shop the Full Store →</a>
     <p class="ss-trust">Cash on Delivery • Free delivery over Rs 3,000 • Fast nationwide delivery</p>
-    <!-- WAVE 3 — store facts strip: true numbers only (174 products, 9 categories, COD, free delivery over Rs 3,000) -->
+    <!-- WAVE 3 — store facts strip: true numbers only (176 products, 9 categories, COD, free delivery over Rs 3,000) -->
     <div class="ss-proof" aria-label="Store facts">
       <span><b>176</b> products</span>
       <span><b>9</b> categories</span>
@@ -2523,7 +2523,7 @@
 })();
 </script>
 <script>
-/* MR PRO Store showcase — real products from products.json (snapshot refreshed 2026-12-12 ~12:30 PKT: 174-product catalog, 12 featured incl. the 2 newest). */
+/* MR PRO Store showcase — real products from products.json (snapshot refreshed 2026-12-12 ~12:30 PKT: 176-product catalog, 12 featured). */
 (function(){
   var PRODUCTS=[
     {"id":191,"name":"Q88 Bluetooth Headset – Non-In-Ear, Noise Reduction, Low Latency","price":2506,"was":3860,"sold":12000,"cat":"Earbuds","img":"https://www.mrproofficial.online/assets/191-q88-bluetooth-headset-clean.webp"},
@@ -2577,7 +2577,7 @@
 /* WAVE 2 (2026-12-12) — homepage live search, recently viewed, price calculator.
    Search + recently-viewed read the store's own data: the 12 featured products
    rendered on this page (read from the live DOM, never hard-coded) and, when
-   available, /store/products.json (the same 174-product catalog the store uses).
+   available, /store/products.json (the same 176-product catalog the store uses).
    Recently viewed reads the store's existing pp_recent key (ids the visitor
    actually opened); the strip stays hidden when it is empty. The calculator
    totals ONLY prices already on this page (pricing-grid data attributes +
