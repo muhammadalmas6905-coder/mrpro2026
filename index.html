@@ -759,12 +759,7 @@
 .ss-badge{display:inline-block;background:linear-gradient(135deg,#f6c453,#d4a017);color:#111;font-weight:800;letter-spacing:1px;padding:7px 16px;border-radius:999px;font-size:13px;margin-bottom:14px;box-shadow:0 6px 18px rgba(246,196,83,.4)}
 .ss-head h2{margin:0 0 8px;font-size:clamp(28px,4.5vw,38px);color:#fff;line-height:1.15}
 .ss-sub{margin:0 auto 18px;color:#e8d9a0;font-size:16px;font-weight:600;max-width:56ch}
-.ss-timers{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 22px}
-.ss-timer{background:rgba(255,255,255,.08);border:1px solid rgba(246,196,83,.45);border-radius:14px;padding:10px 16px;min-width:210px}
-.ss-timer-gold{background:rgba(246,196,83,.16)}
-.ss-t-label{display:block;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#f6c453;font-weight:700;margin-bottom:2px}
-.ss-clock{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px;color:#fff}
-.ss-clock b{font-weight:800}
+<!-- live-watch 2026-12-13 13:53: dead showcase-timer CSS removed (timer markup gone from homepage; no .ss-timers element/JS ref remains) -->
 .ss-carousel-wrap{position:relative;margin:0 auto;max-width:1020px}
 .ss-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;direction:ltr}/* LTR always: carousel arrows/dots/auto-slide use LTR scrollLeft math; in Urdu RTL mode scrollLeft goes negative, which made Next do nothing and Previous run forward */
 .ss-carousel::-webkit-scrollbar{display:none}
@@ -806,13 +801,8 @@
   .ss-card{flex-basis:200px}
   .ss-arrow{display:none}
   .ss-cats{grid-template-columns:repeat(2,1fr);gap:10px}
-  .ss-timer{min-width:0;flex:1 1 46%}
-  .ss-clock{font-size:18px}
 }
-@media (max-width:480px){
-  /* narrow phones: stack the two showcase timers full-width so the clock never wraps mid-time */
-  .ss-timer{flex:1 1 100%}
-}@media (max-width:720px){
+@media (max-width:720px){
   .sparkle,.shape-ring,.tag-swing,.blade-t,.blade-b{display:none}
   .logo-mark::after{animation:none}
   .pill i{animation:none}
