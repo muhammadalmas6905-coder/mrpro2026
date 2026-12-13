@@ -34,4 +34,19 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
 Sitemap: https://mrproofficial.online/sitemap.xml

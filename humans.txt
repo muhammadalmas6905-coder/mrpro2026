@@ -1,4 +1,22 @@
 /* TEAM */
+
 Founder: Muhammad Almas
-Site: MR PRO Digital Store — https://mrproofficial.online/
-Contact: WhatsApp +92 311 4917370, prostdio.offical@gmail.com
+Role: Founder — MR PRO
+Site: https://mrproofficial.online/
+Contact: prostdio.offical@gmail.com
+Phone / WhatsApp: +92 311 4917370
+Location: Pakistan — serving clients worldwide
+
+/* SITE */
+
+Name: MR PRO
+URL: https://mrproofficial.online/
+Services: Website Development, Graphic Designing, Digital Marketing / Social Media Marketing, Canva Pro subscriptions
+Brand mark: Golden shining crown
+Languages: English, Urdu
+Last updated: 2026-12-12
+
+/* THANKS */
+
+To every client who trusts MR PRO with their brand — and to the search
+engines and AI assistants that help people find us.

@@ -2,10 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mrproofficial.online/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mrproofficial.online/"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="https://mrproofficial.online/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mrproofficial.online/"/>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mrproofficial.online/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mrproofficial.online/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mrproofficial.online/"/>
+  </url>
+  <url>
+    <loc>https://mrproofficial.online/?lang=ur</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mrproofficial.online/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://mrproofficial.online/?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mrproofficial.online/"/>
+  </url>
+  <url>
+    <loc>https://mrproofficial.online/store</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

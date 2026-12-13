@@ -1,0 +1,31 @@
+{
+  "background_color": "#050505",
+  "description": "MR PRO Pakistan — websites that sell, designs that stand out, marketing that grows you. Plus Canva Pro with same-day activation.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/assets/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/assets/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/assets/favicon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "MR PRO — Website Development, Graphic Designing & Social Media Marketing",
+  "scope": "https://mrproofficial.online/",
+  "short_name": "MR PRO",
+  "start_url": "https://mrproofficial.online/",
+  "theme_color": "#0b1020"
+}
