@@ -9,18 +9,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.mrproofficial.online"
-        }
-      ],
-      "destination": "https://mrproofficial.online/:path*",
-      "permanent": true
-    }
   ]
 }
