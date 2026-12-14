@@ -19,7 +19,7 @@
 <meta property="og:url" content="https://mrproofficial.online/store">
 <meta property="og:image" content="https://mrproofficial.online/assets/icon-512.png">
 <link rel="canonical" href="https://mrproofficial.online/store">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Pro Pakistan — MR PRO Store","url":"https://mrproofficial.online/store","inLanguage":["en","ur"]},{"@type":"ItemList","name":"Pro Pakistan mobile accessories categories","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"name":"Earbuds","description":"41 products"},{"@type":"ListItem","position":2,"name":"Chargers, Cables & Power Banks","description":"42 products"},{"@type":"ListItem","position":3,"name":"Smart Watches","description":"26 products"},{"@type":"ListItem","position":4,"name":"Headphones","description":"12 products"},{"@type":"ListItem","position":5,"name":"Bluetooth Speakers","description":"12 products"},{"@type":"ListItem","position":6,"name":"Gaming & Creator Gear","description":"12 products"},{"@type":"ListItem","position":7,"name":"Stands, Tripods & Selfie Sticks","description":"17 products"},{"@type":"ListItem","position":8,"name":"Phone Cases","description":"9 products"},{"@type":"ListItem","position":9,"name":"Screen Protectors","description":"5 products"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Pro Pakistan — MR PRO Store","url":"https://mrproofficial.online/store","inLanguage":["en","ur"]},{"@type":"ItemList","name":"Pro Pakistan mobile accessories categories","numberOfItems":9,"itemListElement":[{"@type":"ListItem","position":1,"name":"Earbuds","description":"42 products"},{"@type":"ListItem","position":2,"name":"Chargers, Cables & Power Banks","description":"42 products"},{"@type":"ListItem","position":3,"name":"Smart Watches","description":"26 products"},{"@type":"ListItem","position":4,"name":"Headphones","description":"12 products"},{"@type":"ListItem","position":5,"name":"Bluetooth Speakers","description":"13 products"},{"@type":"ListItem","position":6,"name":"Gaming & Creator Gear","description":"12 products"},{"@type":"ListItem","position":7,"name":"Stands, Tripods & Selfie Sticks","description":"17 products"},{"@type":"ListItem","position":8,"name":"Phone Cases","description":"9 products"},{"@type":"ListItem","position":9,"name":"Screen Protectors","description":"5 products"}]}]}</script>
 <link rel="preconnect" href="https://static.markaz.app" crossorigin>
 <link rel="dns-prefetch" href="https://static.markaz.app">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
@@ -388,6 +388,19 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
   .pa-fly{display:none}
 }
 /* === /POLISH ANIMATIONS === */
+/* Year-End Mega Sale + cart extras (2026-12-14) */
+.ye-announce{background:linear-gradient(90deg,#b8860b,#f0d47a 50%,#b8860b);color:#171200;text-align:center;font-weight:800;font-size:13.5px;line-height:1.5;padding:10px 14px}
+.sale-coupons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sale-coupons button{flex:1;min-width:140px;border:1.5px dashed var(--orange);background:#fff7e8;color:#141414;border-radius:12px;padding:9px 10px;font-weight:800;font-size:12.5px;cursor:pointer}
+.sale-coupons button:disabled{opacity:.55;cursor:default}
+.sale-coupons small{display:block;font-weight:600;color:var(--muted);margin-top:2px}
+.little-extra{margin:12px 0;border-top:1px solid var(--line);padding-top:10px}
+.little-extra h4{font-size:14px;margin-bottom:8px}
+.le-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.le-row img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}
+.le-row .le-n{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3}
+.le-row .le-p{color:var(--orange);font-weight:800;font-size:13px}
+.le-row button{border:0;background:#141414;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;flex:none}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -397,6 +410,7 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
+<div class="ye-announce" role="note">YEAR-END MEGA SALE — WELCOME10 = 10% OFF · Free delivery over Rs 3,000 · Ends 31 Dec 2026</div>
 <div class="promo-strip">FREE delivery on orders over <b>Rs 3,000</b> &nbsp;•&nbsp; Use code <b>WELCOME10</b> for 10% OFF &nbsp;•&nbsp; <b>FREESHIP</b> = free delivery over Rs 1,500 &nbsp;•&nbsp; Cash on Delivery across Pakistan</div>
 
 <header>
@@ -431,10 +445,18 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 
 
 
+<div class="ye-banner" role="note">
+  <span class="tag">YEAR-END MEGA SALE · 14–31 DEC 2026</span>
+  <h2>Real deals, real prices — ends 31 December</h2>
+  <p>Honest offers only: WELCOME10 for 10% off, FREESHIP for free delivery on Rs 1,500+, free delivery over Rs 3,000, kits save 5%, Cash on Delivery across Pakistan.</p>
+  <div class="ye-offers"><span><b>WELCOME10</b> = 10% OFF</span><span><b>FREESHIP</b> = free delivery Rs 1,500+</span><span>Free delivery over <b>Rs 3,000</b></span><span>Kits <b>Save 5%</b></span><span><b>COD</b> nationwide</span></div>
+  <p class="ye-timer">Sale ends in <b id="yeCountdown">…</b></p>
+</div>
+
 <section id="deals">
   <div class="flash-bar">
     <span class="tag">⚡ LIGHTNING DEALS</span>
-    <span class="ends">Deals end at midnight (PKT)</span>
+    <span class="ends">Ends tonight at midnight (PKT)</span>
     <div class="timer" id="flashTimer" aria-label="Time left for Lightning Deals">
       <div><b id="ft-h">00</b><span>Hours</span></div>
       <div><b id="ft-m">00</b><span>Mins</span></div>
@@ -445,12 +467,12 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 </section>
 
 <section id="drop">
-  <div class="sec-head"><h2>Friday Weekly Drop</h2><span class="sub">New deal every Friday, 8 PM PKT</span></div>
+  <div class="sec-head"><h2>Friday Weekly Drop</h2><span class="sub">Next drop: Friday 8 PM PKT</span></div>
   <div class="drop-card" id="dropCard"></div>
 </section>
 
 <section id="kits">
-  <div class="sec-head"><h2>Ready-Made Kits</h2><span class="sub">Bundle &amp; save an extra 5%</span></div>
+  <div class="sec-head"><h2>Starter Bundles — Ready-Made Kits</h2><span class="sub">Bundle &amp; save a real 5% — flat savings shown on every kit</span></div>
   <div class="kit-grid" id="kitGrid"></div>
 </section>
 
@@ -893,10 +915,10 @@ function openCompare(){
   $('#compareModal').classList.add('open'); $('#overlay').classList.add('open');
 }
 function deliveryEstimate(imported){
-  const f = d => d.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+  const f = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
   const a = new Date(Date.now() + (imported ? 7 : 2) * 864e5);
   const b = new Date(Date.now() + (imported ? 21 : 4) * 864e5);
-  return 'Delivery by ' + f(a) + ' – ' + f(b) + ' · Cash on Delivery available';
+  return 'Get it ' + f(a) + ' – ' + f(b) + ' · Cash on Delivery available';
 }
 function saveCart(){ localStorage.setItem('pp_cart', JSON.stringify(cart)); renderCartCount(); }
 
@@ -1114,7 +1136,7 @@ function renderKits(){
     return `<div class="kit poster-card"><div class="kit-poster"><img src="${esc('https://mrproofficial.online/assets/' + k.poster)}" alt="${esc(k.name)} poster" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div><h3>${k.name}</h3>
       <ul>${k.items.map(id => `<li>${esc(byId(id)?.name || '')}</li>`).join('')}</ul>
       <p style="font-size:13px;color:var(--muted)">${k.note}</p>
-      <div class="kit-total" style="margin-top:10px"><span class="mrp">${fmt(sum)}</span> <b>${fmt(price)}</b> <span class="kit-save">Save 5%</span></div>
+      <div class="kit-total" style="margin-top:10px"><span class="mrp">${fmt(sum)}</span> <b>${fmt(price)}</b> <span class="kit-save">Save 5% — you save ${fmt(sum - price)}</span></div>
       <button class="btn btn-orange" style="width:100%;margin-top:10px" data-kit="${k.id}">Add kit to cart</button>
     </div>`;
   }).join('');
@@ -1201,8 +1223,18 @@ function deliveryEstimatorHTML(t){
   const pct = Math.min(100, t.afterDisc / STORE.freeAbove * 100);
   const bar = `<div class="freebar"><i style="width:${pct}%"></i></div>`;
   if(promo?.code === 'FREESHIP' && t.afterDisc >= 1500) return `<div style="font-size:13px"><b style="color:var(--green)">✓ FREE delivery with FREESHIP</b> — your order is over Rs 1,500.</div>` + bar;
-  if(remain === 0) return `<div style="font-size:13px"><b style="color:var(--green)">✓ You've unlocked FREE delivery</b> — orders over ${fmt(STORE.freeAbove)} ship free.</div>` + bar;
-  return `<div style="font-size:13px">Delivery fee: <b>${fmt(STORE.deliveryFee)}</b> — add <b>${fmt(remain)}</b> more for FREE delivery (free over ${fmt(STORE.freeAbove)})</div>` + bar;
+  if(remain === 0) return `<div style="font-size:13px"><b style="color:var(--green)">✓ Free delivery unlocked</b> — orders over ${fmt(STORE.freeAbove)} ship free.</div>` + bar;
+  return `<div style="font-size:13px">You're <b>${fmt(remain)}</b> away from free delivery (free over ${fmt(STORE.freeAbove)}; delivery fee ${fmt(STORE.deliveryFee)} until then)</div>` + bar;
+}
+/* Add a Little Extra: real products under Rs 500 not already in the cart */
+function littleExtraHTML(){
+  const inCart = new Set(cart.filter(l => l.kind === 'product').map(l => l.id));
+  const picks = PRODUCTS.filter(p => p.pricePkr < 500 && p.stock > 0 && !inCart.has(p.id)).slice(0, 3);
+  if(!picks.length) return '';
+  return `<div class="little-extra"><h4>Add a Little Extra — under Rs 500</h4>` + picks.map(p => `
+    <div class="le-row"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+    <div class="le-n">${esc(p.name)}<div class="le-p">${fmt(p.pricePkr)}</div></div>
+    <button type="button" data-extra="${p.id}">Add</button></div>`).join('') + `</div>`;
 }
 function renderCart(){
   const body = $('#cartBody'), foot = $('#cartFoot');
@@ -1225,6 +1257,12 @@ function renderCart(){
   const t = totals();
   foot.innerHTML = `
     ${deliveryEstimatorHTML(t)}
+    <div class="sale-coupons" aria-label="Sale coupons">
+      <button type="button" data-coupon="WELCOME10" ${promo && promo.code === 'WELCOME10' ? 'disabled' : ''}>${promo && promo.code === 'WELCOME10' ? '✓ WELCOME10 applied' : 'Apply WELCOME10'}<small>10% off your order</small></button>
+      <button type="button" data-coupon="FREESHIP" ${promo && promo.code === 'FREESHIP' ? 'disabled' : ''}>${promo && promo.code === 'FREESHIP' ? '✓ FREESHIP applied' : 'Apply FREESHIP'}<small>Free delivery on Rs 1,500+</small></button>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:-4px 0 4px">One coupon per order — applying a coupon replaces the one already applied.</p>
+    ${littleExtraHTML()}
     <div class="promo-row"><input id="promoInput" aria-label="Promo code" placeholder="Promo code (WELCOME10 / FREESHIP)" value="${promo ? esc(promo.code) : esc(promoTyped)}"><button type="button" id="promoApply">Apply</button></div>
     ${promoChipHTML(t)}
     <div class="promo-msg ${promoError ? 'bad' : (promo ? 'ok' : '')}" id="promoMsg">${promoError ? esc(promoError) : (promo ? promo.code + ' applied. ' : '') + esc(t.promoNote)}</div>
@@ -1243,6 +1281,13 @@ function renderCart(){
   };
   const pr = $('#promoRemove');
   if(pr) pr.onclick = removePromo;
+  foot.querySelectorAll('[data-coupon]').forEach(b => b.onclick = () => {
+    promo = { code: b.dataset.coupon }; promoError = ''; promoTyped = '';
+    localStorage.setItem('pp_promo', JSON.stringify(promo));
+    toast(b.dataset.coupon + ' applied');
+    renderCart();
+  });
+  foot.querySelectorAll('[data-extra]').forEach(b => b.onclick = () => addToCart(+b.dataset.extra, 1));
   $('#checkoutBtn').onclick = showCheckout;
 }
 
@@ -1261,6 +1306,7 @@ function showCheckout(){
   $('#cartBody').innerHTML = `
     <h3 style="margin-bottom:4px">Checkout — Cash on Delivery</h3>
     <p style="font-size:13px;color:var(--muted);line-height:1.55">Pay in cash when your order arrives. We will call you to confirm the order.</p>
+    <p style="font-size:13px;font-weight:700;margin-top:6px">🚚 Estimated delivery: ${deliveryEstimate(cart.some(l => l.kind === 'product' && (byId(l.id)?.badge || '').includes('Imported'))).replace(' · Cash on Delivery available','')}</p>
     ${saved ? `<div class="saved-addr">✓ Filled in from your last order on this device — edit anything, or <button type="button" id="clearAddr">clear saved address</button>.</div>` : ''}
     <form id="orderForm">
       <label class="f" for="f-name">Full name *</label><input class="f" id="f-name" required autocomplete="name" placeholder="e.g. Ahmed Ali">
@@ -1453,6 +1499,7 @@ function openProduct(id){
     <div class="price-row" style="margin-top:10px"><span class="price" style="font-size:24px">${fmt(p.pricePkr)}</span>${p.compareAtPkr ? `<span class="mrp" style="font-size:16px">${fmt(p.compareAtPkr)}</span>${off ? `<span class="off-badge" style="position:static">-${off}%</span>` : ''}` : ''}${p.isNew ? `<span class="new-badge">NEW</span>` : ''}</div>
     <p style="font-size:13.5px;margin-top:8px">${stockLine(p)}${p.soldCount ? ` &nbsp;·&nbsp; <span style="color:var(--muted)">${Number(p.soldCount).toLocaleString('en-PK')}+ sold</span>` : ''}</p>
     ${pdpTrust}
+    ${fbtBox}
     <div style="margin-top:10px">
       <p style="font-size:14px;line-height:1.65" id="descShort">${esc(shortDesc)}</p>
       <div id="descFull" class="hidden">
@@ -1687,6 +1734,9 @@ function startTimers(){
     ms = Math.max(0, nextFriday8pmPKT() - Date.now());
     const dd = Math.floor(ms / 86400000);
     set('fd-d', dd); set('fd-h', Math.floor(ms % 86400000 / 3600000)); set('fd-m', Math.floor(ms % 3600000 / 60000)); set('fd-s', Math.floor(ms % 60000 / 1000));
+    const ye = document.getElementById('yeCountdown');
+    if(ye){ const yms = Date.UTC(2026, 11, 31, 18, 59, 0) - Date.now(); /* 31 Dec 2026 23:59 PKT */
+      ye.textContent = yms <= 0 ? 'Sale ended — thank you' : Math.floor(yms / 86400000) + 'd ' + Math.floor(yms % 86400000 / 3600000) + 'h ' + Math.floor(yms % 3600000 / 60000) + 'm ' + Math.floor(yms % 60000 / 1000) + 's'; }
   }
   tick(); setInterval(tick, 1000);
 }
