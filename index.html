@@ -3,6 +3,8 @@
 <head>
 <!-- Google tag (gtag.js) -->
 <link rel="preconnect" href="https://www.googletagmanager.com" />
+<link rel="preconnect" href="https://wa.me" />
+<link rel="dns-prefetch" href="https://wa.me" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8X4WRCZQKJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -699,6 +701,31 @@
   a,button{touch-action:manipulation}/* live-watch 2026-12-15 15:53: no double-tap-zoom delay on taps, visual unchanged */
   html{-webkit-text-size-adjust:100%; text-size-adjust:100%}/* live-watch 2026-12-15 16:53: stop iOS landscape auto-inflating text, visual unchanged */
   body{overflow-wrap:break-word}/* live-watch 2026-12-15 18:53: long emails/URLs/product names wrap instead of overflowing narrow screens, visual unchanged otherwise */
+  input,textarea{caret-color:var(--gold2)}/* live-watch 2026-12-15 19:53: text caret in brief/search fields matches brand gold instead of default, layout unchanged */
+  @media print{header,.progress,.cursor-glow,.bg-fx,.sound-btn,.sticky-bar,.slider-nav,.slider-dots{display:none!important}}/* live-watch 2026-12-15 20:53: no print rules existed — fixed header/buttons/decor would repeat on every printed page; screen layout unchanged */
+  body{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}/* live-watch 2026-12-15 21:53+22:53: crisper text rendering on Apple devices incl. Firefox/macOS, layout unchanged */
+  body{overscroll-behavior-y:contain}/* live-watch 2026-12-15 23:53: stop scroll-chaining/rubber-band past page ends on mobile, layout unchanged */
+  body{text-rendering:optimizeLegibility}/* live-watch 2026-12-16 00:53: proper kerning/ligatures in headings and body text, layout unchanged */
+  summary{-webkit-user-select:none; user-select:none}/* live-watch 2026-12-16 01:53: tapping FAQ questions no longer highlights/selects the question text on mobile, layout unchanged */
+  html{scrollbar-gutter:stable}/* live-watch 2026-12-16 02:53: reserve scrollbar space so page width does not shift when scrollbar appears/disappears, layout otherwise unchanged */
+  p{text-wrap:pretty}/* live-watch 2026-12-16 03:53: prevent single orphan word on last line of paragraphs, layout otherwise unchanged */
+  a,button,summary{-webkit-touch-callout:none}/* live-watch 2026-12-16 04:53: iOS long-press on CTA buttons/links/FAQ no longer pops the link-preview callout mid-tap, layout unchanged */
+  html{accent-color:var(--gold2)}/* live-watch 2026-12-16 05:53: native select/checkbox accents match brand gold instead of browser default blue, layout unchanged */
+  input[type="search"]{-webkit-appearance:none; appearance:none}/* live-watch 2026-12-16 06:53: Safari/iOS native search-field styling (inner shadow/rounding) no longer overrides the custom pill search box, layout unchanged */
+  input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-box-shadow:inset 0 0 0 1000px var(--surface); -webkit-text-fill-color:var(--ink)}/* live-watch 2026-12-16 07:53: Chrome autofill no longer paints brief-form fields pale yellow over the glass background, layout unchanged */
+  .field input::placeholder,.field textarea::placeholder{opacity:1}/* live-watch 2026-12-16 08:53: Firefox dims placeholders by default (opacity .54) — brief-form hints stay readable, layout unchanged */
+  .rv-row{scrollbar-width:none} .rv-row::-webkit-scrollbar{display:none}/* live-watch 2026-12-16 09:53: recently-viewed row showed the global 9px gold scrollbar unlike the showcase carousel which hides it — match carousel, layout unchanged */
+  input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none; appearance:none}/* live-watch 2026-12-16 10:53: Chrome/Safari native clear (x) button inside the pill search boxes sits unstyled inside the dark glass pill — hide it for a clean pill, layout unchanged */
+  [dir="rtl"] input[type="tel"]{direction:ltr; text-align:right}/* live-watch 2026-12-16 11:53: in Urdu RTL mode the phone field inherited RTL, scrambling digit order in the number/placeholder — keep digits LTR, layout unchanged */
+  .ss-price,.prow{font-variant-numeric:tabular-nums}/* live-watch 2026-12-16 12:53: showcase/package prices used proportional digits so amounts jitter/misalign between cards — tabular figures, layout unchanged */
+  button,input,select,textarea{font-family:inherit}/* live-watch 2026-12-16 13:53: no global form-control font rule — icon/slider/carousel buttons without explicit font-family fell back to UA default font instead of site font, layout unchanged */
+  @media print{p{orphans:3; widows:3} details,.card{break-inside:avoid}}/* live-watch 2026-12-16 14:53: print rules hid chrome but paragraphs could strand single lines and FAQ/service cards could split across pages — keep them together, screen layout unchanged */
+  a{text-underline-offset:.18em; text-decoration-thickness:from-font}/* live-watch 2026-12-16 15:53: in-text links (FAQ/footer) used default underline sitting on descenders — offset + font-matched thickness, layout unchanged */
+  @media (forced-colors:active){:focus-visible{outline-color:Highlight}}/* live-watch 2026-12-16 16:53: Windows High Contrast/forced-colors mode had no rule — keyboard focus outline now uses system Highlight colour so it stays visible, layout unchanged */
+  p{hyphens:auto}/* live-watch 2026-12-16 17:53: no hyphenation anywhere — long words in narrow cards/FAQ left ragged gaps; auto-hyphenate paragraphs (lang=en), layout otherwise unchanged */
+  .field textarea{field-sizing:content; max-height:320px}/* live-watch 2026-12-16 18:53: project-details textarea was fixed at min-height:100px with inner scroll — auto-grow with typed text up to 320px (unsupported browsers ignore), layout otherwise unchanged */
+  select:disabled{opacity:.55; cursor:not-allowed}/* live-watch 2026-12-16 19:53: Canva plan select is disabled for non-PK regions (JS) but had no disabled styling outside the calculator — dim + not-allowed cursor so it reads as unavailable, layout unchanged */
+  .gate-select-row select{font-size:16px}/* live-watch 2026-12-16 20:53: country gate select was 15px (line 615), the only form control under 16px — iOS Safari auto-zooms the page on focus below 16px; match brief/search/calculator controls, layout otherwise unchanged */
   ::-webkit-scrollbar{width:9px}
   ::-webkit-scrollbar-track{background:transparent}
   ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--brand2),var(--gold2)); border-radius:99px; border:2px solid var(--bg)}
@@ -817,6 +844,10 @@
 .ss-cat:hover{transform:translateY(-4px);border-color:#f6c453;background:rgba(246,196,83,.14)}
 .ss-cat{min-height:96px;justify-content:center}/* 2026-12-14 growth: bigger, even tap targets on mobile */
 .ss-cat:active{transform:scale(.97)}
+  /* 2026-12-15 growth: category tiles show a clear Shop affordance on hover/keyboard focus */
+  .ss-cat::after{content:'Shop \2192';font-size:11px;font-weight:800;letter-spacing:.06em;color:#f6c453;opacity:0;transform:translateY(3px);transition:opacity .25s ease,transform .25s ease}
+  .ss-cat:hover::after,.ss-cat:focus-visible::after{opacity:1;transform:none}
+  .ss-cat:focus-visible{border-color:#f6c453;background:rgba(246,196,83,.14)}
 .ss-cat-ico{font-size:30px;line-height:1}
 .ss-cat-name{font-weight:800;font-size:14.5px;text-align:center}
 .ss-cat-n{font-size:12px;color:#cbbd8a}
@@ -936,6 +967,12 @@
     .rv-card{flex-basis:180px}
   }
   /* === /POLISH ANIMATIONS === */
+
+/* === speed/glitch fix 2026-12-16 (boss order): mobile blur halved, offscreen/hidden animations paused === */
+@media (max-width:768px){
+  header,.pill,.btn-ghost,.float-shape{backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3)}
+}
+.anim-paused,.anim-paused *{animation-play-state:paused!important}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -2874,6 +2911,18 @@
     setTimeout(tick,30000);
   }
   tick();
+})();
+</script>
+
+<script>
+/* speed/glitch fix 2026-12-16: pause animations in hidden tab + offscreen sections (GPU/jank cut, visuals unchanged) */
+(function(){
+  var root=document.documentElement;
+  document.addEventListener('visibilitychange',function(){root.classList.toggle('anim-paused',document.hidden);});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('anim-paused',!e.isIntersecting);});},{rootMargin:'120px'});
+    document.querySelectorAll('section').forEach(function(sec){io.observe(sec);});
+  }
 })();
 </script>
 </body>
