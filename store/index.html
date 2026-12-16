@@ -109,6 +109,7 @@ section{max-width:1200px;margin:0 auto;padding:22px 14px 0}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;scroll-snap-align:start}
+.card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 .rail .card{flex:0 0 168px}
 @media(min-width:640px){.rail .card{flex-basis:200px}}
 .card .img-wrap{position:relative;aspect-ratio:1/1;background:#fafafa;overflow:hidden}
@@ -243,7 +244,7 @@ footer .cols{display:grid;grid-template-columns:1fr;gap:16px}
 .drawer-head h3{font-size:17px}
 .x{border:0;background:#f3f3f3;width:40px;height:40px;border-radius:50%;font-size:16px}
 .drawer-body{flex:1;overflow-y:auto;padding:14px 16px}
-.drawer-foot{border-top:1px solid var(--line);padding:14px 16px}
+.drawer-foot{border-top:1px solid var(--line);padding:14px 16px;overflow-y:auto;max-height:68dvh} #checkoutBtn{position:sticky;bottom:0;z-index:2;box-shadow:0 -6px 18px rgba(255,255,255,.9)}
 .freebar{height:9px;background:#eee;border-radius:99px;overflow:hidden;margin:8px 0 6px}
 .freebar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 /* flash-sale stock bar: visual for the REAL stock number only (scale = catalogue max stock 20, verified in products.json); the exact number is shown in text by stockLine */
@@ -402,6 +403,23 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
 .le-row .le-n{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3}
 .le-row .le-p{color:var(--orange);font-weight:800;font-size:13px}
 .le-row button{border:0;background:#141414;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer;flex:none}
+
+/* === Sticky Buy Now bar (2026-12-14, Bilal Raza idea #3) — mobile only, product modal only.
+   Slides up (transform only) while a product is open; hidden for cart/checkout/compare.
+   z 115 sits above the product modal (110) and below the toast (200). === */
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:115;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.14);display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility 0s linear .3s}
+.sticky-buy.show{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.sticky-buy .sb-price{flex:none;line-height:1.15}
+.sticky-buy .sb-price b{display:block;color:var(--orange);font-size:19px;font-weight:900;white-space:nowrap}
+.sticky-buy .sb-price span{display:block;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.sticky-buy .sb-buy{flex:1;min-width:0;padding:14px 10px;font-size:15px}
+.sticky-buy .sb-add{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--orange);background:#fff;color:var(--orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease}
+.sticky-buy .sb-add:active{transform:scale(.94)}
+.sticky-buy .sb-add svg{width:23px;height:23px}
+.sticky-buy .sb-buy:disabled,.sticky-buy .sb-add:disabled{opacity:.55;cursor:not-allowed}
+@media(min-width:769px){.sticky-buy{display:none!important}}
+@media(max-width:768px){#productModal .sheet{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion: reduce){.sticky-buy{transition:none}}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -777,6 +795,13 @@ input.f:focus,textarea.f:focus{border-color:var(--orange)}
   <div class="sheet"><div class="sheet-in" id="modalBody"></div></div>
 </div>
 
+<!-- Sticky Buy Now bar (mobile, product modal only — filled/shown by syncStickyBuy) -->
+<div class="sticky-buy" id="stickyBuy" role="region" aria-label="Buy this product">
+  <div class="sb-price"><b id="stickyPrice"></b><span id="stickySub">Cash on Delivery</span></div>
+  <button class="btn btn-orange btn-buy-anim sb-buy" id="stickyBuyBtn" type="button">Buy Now</button>
+  <button class="sb-add" id="stickyAddBtn" type="button" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5h11.8L21.5 7H6"/></svg></button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -913,7 +938,7 @@ function openCompare(){
   $('#compareBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:18px">Compare products</h3><button class="x" data-close type="button" aria-label="Close comparison">✕</button></div>` + compareTableHTML(items) + `<p style="font-size:12.5px;color:var(--muted);margin-top:10px">Prices, stock and features are taken from the store catalogue — nothing here is invented.</p>`;
   $('#compareBody').querySelectorAll('[data-cmp-buy]').forEach(b => b.onclick = () => { const im = b.closest('td') && b.closest('td').querySelector('img'); if(window.flyToCart) window.flyToCart(im); addToCart(+b.dataset.cmpBuy, 1); closeAll(); openCart(); showCheckout(); });
   $('#compareBody').querySelector('[data-close]').onclick = closeAll;
-  $('#compareModal').classList.add('open'); $('#overlay').classList.add('open');
+  $('#compareModal').classList.add('open'); $('#overlay').classList.add('open'); syncStickyBuy();
 }
 function deliveryEstimate(imported){
   const f = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
@@ -1450,6 +1475,37 @@ function showOrderError(order, itemsText, t){
   };
 }
 
+/* ---------- sticky Buy Now bar (mobile, product modal only) ---------- */
+let stickyBuyState = null; /* { id, qty } for the product currently open in the modal */
+function syncStickyBuy(){
+  const bar = $('#stickyBuy'); if(!bar) return;
+  const show = !!stickyBuyState
+    && $('#productModal').classList.contains('open')
+    && !$('#cartDrawer').classList.contains('open')
+    && !$('#compareModal').classList.contains('open');
+  if(show){
+    const p = byId(stickyBuyState.id);
+    if(!p){ bar.classList.remove('show'); return; }
+    const out = p.stock <= 0;
+    $('#stickyPrice').textContent = fmt(p.pricePkr * stickyBuyState.qty);
+    $('#stickySub').textContent = stickyBuyState.qty > 1 ? 'Qty ' + stickyBuyState.qty + ' · Cash on Delivery' : 'Cash on Delivery';
+    const buy = $('#stickyBuyBtn'), add = $('#stickyAddBtn');
+    buy.textContent = out ? 'Out of Stock' : 'Buy Now';
+    buy.disabled = out; add.disabled = out;
+  }
+  bar.classList.toggle('show', show);
+}
+$('#stickyBuyBtn').onclick = () => {
+  if(!stickyBuyState || !$('#productModal').classList.contains('open')) return;
+  if(window.flyToCart) window.flyToCart($('#galMain'));
+  addToCart(stickyBuyState.id, stickyBuyState.qty); closeAll(); openCart(); showCheckout();
+};
+$('#stickyAddBtn').onclick = () => {
+  if(!stickyBuyState || !$('#productModal').classList.contains('open')) return;
+  if(window.flyToCart) window.flyToCart($('#galMain'));
+  addToCart(stickyBuyState.id, stickyBuyState.qty); closeAll(); openCart();
+};
+
 /* ---------- product modal ---------- */
 function openProduct(id){
   const p = byId(id); if(!p) return;
@@ -1499,8 +1555,6 @@ function openProduct(id){
     </div>
     <div class="price-row" style="margin-top:10px"><span class="price" style="font-size:24px">${fmt(p.pricePkr)}</span>${p.compareAtPkr ? `<span class="mrp" style="font-size:16px">${fmt(p.compareAtPkr)}</span>${off ? `<span class="off-badge" style="position:static">-${off}%</span>` : ''}` : ''}${p.isNew ? `<span class="new-badge">NEW</span>` : ''}</div>
     <p style="font-size:13.5px;margin-top:8px">${stockLine(p)}${p.soldCount ? ` &nbsp;·&nbsp; <span style="color:var(--muted)">${Number(p.soldCount).toLocaleString('en-PK')}+ sold</span>` : ''}</p>
-    ${pdpTrust}
-    ${fbtBox}
     <div style="margin-top:10px">
       <p style="font-size:14px;line-height:1.65" id="descShort">${esc(shortDesc)}</p>
       <div id="descFull" class="hidden">
@@ -1511,9 +1565,10 @@ function openProduct(id){
       <button class="desc-toggle" type="button" data-desc-toggle>▼ Full details</button>
     </div>
     <div class="qty-step"><button type="button" data-qdec aria-label="Decrease quantity">−</button><span id="modalQty">1</span><button type="button" data-qinc aria-label="Increase quantity">+</button><span style="font-size:13px;color:var(--muted);margin-left:8px">Quantity</span></div>
-    ${voucherBox}
     <button class="btn btn-orange btn-buy-anim" style="width:100%;margin-top:14px" data-buynow="${p.id}">Buy Now — ${fmt(p.pricePkr)}</button><button class="btn btn-outline" style="width:100%;margin-top:8px" data-add="${p.id}">Add to Cart</button>
+    ${voucherBox}
     ${fbtBox}
+    ${pdpTrust}
     ${similar.length ? `<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h4 style="font-size:15px;margin-bottom:4px">You may also like</h4><div class="sim-grid">${similar.map(sp => `<button class="sim-card" type="button" data-open-sim="${sp.id}"><img src="${esc(sp.image)}" alt="${esc(sp.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div class="sn">${esc(sp.name)}</div><div class="sp">${fmt(sp.pricePkr)}</div></button>`).join('')}</div></div>` : ''}
     ${(p.reviews && p.reviews.length) ? `<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
       <h4 style="font-size:15px;margin-bottom:8px">Customer Reviews</h4>
@@ -1548,6 +1603,7 @@ function openProduct(id){
     </div>`;
   const modal = $('#productModal');
   modal.classList.add('open'); $('#overlay').classList.add('open');
+  stickyBuyState = { id: p.id, qty: 1 }; syncStickyBuy();
   let galIdx = 0;
   const galMain = modal.querySelector('#galMain');
   const galCount = modal.querySelector('#galCount');
@@ -1572,7 +1628,7 @@ function openProduct(id){
   let modalQty = 1;
   const qtyEl = modal.querySelector('#modalQty');
   const buyBtn = modal.querySelector('[data-buynow]');
-  const syncBuyBtn = () => { if(buyBtn) buyBtn.textContent = 'Buy Now — ' + fmt(p.pricePkr * modalQty); };
+  const syncBuyBtn = () => { if(buyBtn) buyBtn.textContent = 'Buy Now — ' + fmt(p.pricePkr * modalQty); if(stickyBuyState && stickyBuyState.id === p.id){ stickyBuyState.qty = modalQty; syncStickyBuy(); } };
   modal.querySelector('[data-qdec]').onclick = () => { modalQty = Math.max(1, modalQty - 1); qtyEl.textContent = modalQty; syncBuyBtn(); };
   modal.querySelector('[data-qinc]').onclick = () => { modalQty = Math.min(p.stock || 99, modalQty + 1); qtyEl.textContent = modalQty; syncBuyBtn(); };
   modal.querySelector('[data-add]').onclick = () => { addToCart(p.id, modalQty); closeAll(); openCart(); };
@@ -1621,8 +1677,8 @@ function openProduct(id){
 }
 
 /* ---------- drawer / overlay / nav ---------- */
-function openCart(){ renderCart(); $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); }
-function closeAll(){ clearInterval(galTimer); $('#cartDrawer').classList.remove('open'); $('#productModal').classList.remove('open'); $('#compareModal').classList.remove('open'); $('#overlay').classList.remove('open'); try { if(/^#p-\d+$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e) {} }
+function openCart(){ renderCart(); $('#cartDrawer').classList.add('open'); $('#overlay').classList.add('open'); syncStickyBuy(); }
+function closeAll(){ clearInterval(galTimer); $('#cartDrawer').classList.remove('open'); $('#productModal').classList.remove('open'); $('#compareModal').classList.remove('open'); $('#overlay').classList.remove('open'); syncStickyBuy(); try { if(/^#p-\d+$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch(e) {} }
 $('#cartBtn').onclick = openCart;
 $('#wishBtn').onclick = () => { activeCat = 'wish'; query = ''; var si = document.getElementById('searchInput'); if(si) si.value = ''; renderCats(); renderGrid(); document.getElementById('products').scrollIntoView({behavior:'smooth'}); };
 $('#overlay').onclick = closeAll;
