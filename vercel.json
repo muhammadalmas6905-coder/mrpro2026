@@ -11,10 +11,11 @@
     }
   ],
   "cleanUrls": true,
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
-      "destination": "/store/index.html"
+      "destination": "/store",
+      "permanent": false
     }
   ]
 }
