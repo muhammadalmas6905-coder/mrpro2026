@@ -47,6 +47,19 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 .svc-order:active{transform:scale(.98)}
 .svc-plans{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0}
 .svc-chip{font-size:12px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid #ffd9bd;border-radius:999px;padding:6px 10px;text-decoration:none}
+.search{border:2px solid var(--orange);background:#fff;box-shadow:0 2px 10px rgba(255,106,0,.18)}
+.search input{padding:13px 16px;font-weight:600}
+.search button{padding:0 20px;font-weight:800;font-size:15px}
+#wishBtn{border-color:#ffd3d0;color:#d92d20;font-weight:800}
+.price-strip{max-width:1200px;margin:0 auto;padding:10px 14px 2px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.price-strip::-webkit-scrollbar{display:none}
+.price-strip .ps-label{flex:none;font-weight:800;font-size:13px}
+.price-chip{flex:none;border:1.5px solid var(--orange);background:#fff7f0;color:#b34a00;border-radius:999px;padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.price-chip.active{background:var(--orange);color:#fff}
+#recentSec .rail .card{flex:0 0 170px}
+@media(min-width:720px){#recentSec .rail .card{flex-basis:210px}}
+#kits{background:linear-gradient(160deg,#fff7f0,#fff);border:1.5px solid #ffd9bd;border-radius:20px;padding:18px 14px}
+.kit-save{background:#e7f8ee;color:#067647;font-weight:800;border-radius:999px;padding:3px 10px;font-size:12.5px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -61,15 +74,16 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 <svg class="crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg>
 <span>Pro Pakistan<small>Mobile Accessories</small></span>
 </a>
-<div class="search">
-<input id="searchInput" type="search" placeholder="Search earbuds, watches, chargers…" aria-label="Search products">
+<div class="search" role="search">
+<input id="searchInput" type="search" placeholder="Search products — earbuds, watches, chargers…" aria-label="Search products">
 <button id="searchBtn" type="button">Search</button>
 </div>
-<button class="cart-btn" id="wishBtn" type="button">♥ Wishlist <span class="count" id="wishCount">0</span></button>
+<button class="cart-btn" id="wishBtn" type="button" aria-label="Open wishlist">♥ Wishlist <span class="count" id="wishCount">0</span></button>
 <button class="cart-btn" id="cartBtn" type="button">Cart <span class="count" id="cartCount">0</span></button>
 </div>
 <div class="cat-row" id="catRow"></div>
 </header>
+<div class="price-strip" aria-label="Shop by price"><span class="ps-label">Shop by price:</span><button class="price-chip" type="button" data-pmin="" data-pmax="999">Under Rs 1,000</button><button class="price-chip" type="button" data-pmin="1000" data-pmax="1999">Rs 1,000 – 2,000</button><button class="price-chip" type="button" data-pmin="2000" data-pmax="2999">Rs 2,000 – 3,000</button><button class="price-chip" type="button" data-pmin="3000" data-pmax="4999">Rs 3,000 – 5,000</button><button class="price-chip" type="button" data-pmin="5000" data-pmax="">Rs 5,000+</button></div>
 <main id="main" tabindex="-1">
 <div class="hero">
 <div class="hero-card">
@@ -89,6 +103,10 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 <div class="ye-offers"><span><b>WELCOME10</b> = 10% OFF</span><span><b>FREESHIP</b> = free delivery Rs 1,500+</span><span>Free delivery over <b>Rs 3,000</b></span><span>Kits <b>Save 5%</b></span><span><b>COD</b> nationwide</span></div>
 <p class="ye-timer">Sale ends in <b id="yeCountdown">…</b></p>
 </div>
+<section id="recentSec" class="hidden">
+<div class="sec-head"><h2>Recently Viewed</h2><span class="sub">Pick up where you left off</span></div>
+<div class="rail" id="recentRail"></div>
+</section>
 <section id="deals">
 <div class="flash-bar">
 <span class="tag">⚡ LIGHTNING DEALS</span>
@@ -106,7 +124,7 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 <div class="drop-card" id="dropCard"></div>
 </section>
 <section id="kits">
-<div class="sec-head"><h2>Starter Bundles — Ready-Made Kits</h2><span class="sub">Bundle &amp; save a real 5% — flat savings shown on every kit</span></div>
+<div class="sec-head"><h2>Bundle Deals — Ready-Made Kits</h2><span class="sub">Bundle &amp; save a real 5% — flat savings shown on every kit</span></div>
 <div class="kit-grid" id="kitGrid"></div>
 </section>
 <section id="featured-creative">
@@ -386,10 +404,6 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 </div>
 <p style="font-size:12.5px;color:var(--muted);margin-top:8px">One place to compare — prices, stock and features come straight from the catalogue, nothing is invented.</p>
 </section>
-<section id="recentSec" class="hidden">
-<div class="sec-head"><h2>Recently Viewed</h2><span class="sub">Products you looked at</span></div>
-<div class="rail" id="recentRail"></div>
-</section>
 <section>
 <div class="trust">
 <div><b>Cash on Delivery</b><span>Pay at your doorstep, anywhere in Pakistan.</span></div>
@@ -531,7 +545,7 @@ $('#prodCount').textContent=list.length+(list.length===1?' product':' products')
 bindCards(g);const lm=$('#loadMoreBtn');if(lm){lm.parentElement.style.display=list.length>gridLimit?'':'none';lm.textContent='Load more products ('+(list.length-gridLimit)+' remaining)';}}
 $('#searchInput').addEventListener('input',e=>{query=e.target.value.trim();renderGrid();});$('#searchBtn').onclick=()=>{query=$('#searchInput').value.trim();renderGrid();document.getElementById('products').scrollIntoView({behavior:'smooth'});};$('#sortSel').onchange=e=>{activeSort=e.target.value;renderGrid();};function applyPriceFilter(){let mn=$('#pfMin').value===''?null:Math.max(0,Math.floor(+$('#pfMin').value)||0);let mx=$('#pfMax').value===''?null:Math.max(0,Math.floor(+$('#pfMax').value)||0);if(mn!=null&&mx!=null&&mn>mx){const t=mn;mn=mx;mx=t;$('#pfMin').value=mn;$('#pfMax').value=mx;}
 priceMin=mn;priceMax=mx;$('#pfLabel').textContent=(mn==null&&mx==null)?'':(mn!=null&&mx!=null)?'Price: '+fmt(mn)+' – '+fmt(mx):(mn!=null?'From '+fmt(mn):'Up to '+fmt(mx));$('#pfClear').classList.toggle('hidden',mn==null&&mx==null);renderGrid();}
-$('#pfMin').addEventListener('input',applyPriceFilter);$('#pfMax').addEventListener('input',applyPriceFilter);$('#pfClear').onclick=()=>{$('#pfMin').value='';$('#pfMax').value='';applyPriceFilter();};function renderFlash(){const deals=PRODUCTS.filter(p=>p.compareAtPkr).sort((a,b)=>discPct(b)-discPct(a));const rail=$('#flashRail');rail.innerHTML=deals.map(cardHTML).join('');bindCards(rail);}
+$('#pfMin').addEventListener('input',applyPriceFilter);$('#pfMax').addEventListener('input',applyPriceFilter);$('#pfClear').onclick=()=>{$('#pfMin').value='';$('#pfMax').value='';applyPriceFilter();};document.querySelectorAll('.price-chip').forEach(c=>c.onclick=()=>{const was=c.classList.contains('active');document.querySelectorAll('.price-chip').forEach(x=>x.classList.remove('active'));if(was){$('#pfMin').value='';$('#pfMax').value='';}else{c.classList.add('active');$('#pfMin').value=c.dataset.pmin;$('#pfMax').value=c.dataset.pmax;}applyPriceFilter();if(!was)document.getElementById('products').scrollIntoView({behavior:'smooth'});});['pfMin','pfMax'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.querySelectorAll('.price-chip').forEach(x=>x.classList.toggle('active',x.dataset.pmin===$('#pfMin').value&&x.dataset.pmax===$('#pfMax').value))));function renderFlash(){const deals=PRODUCTS.filter(p=>p.compareAtPkr).sort((a,b)=>discPct(b)-discPct(a));const rail=$('#flashRail');rail.innerHTML=deals.map(cardHTML).join('');bindCards(rail);}
 function renderDrop(){const p=byId(184);if(!p)return;$('#dropCard').innerHTML=`
     <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="imgFallback(this, ${p.id})">
     <div>
