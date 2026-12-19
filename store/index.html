@@ -625,9 +625,11 @@ const similar=PRODUCTS.filter(x=>x.id!==p.id&&x.categorySlug===p.categorySlug).s
     ${fbtBox}
     ${pdpTrust}
     ${similar.length?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h4 style="font-size:15px;margin-bottom:4px">You may also like</h4><div class="sim-grid">${similar.map(sp=>`<button class="sim-card" type="button" data-open-sim="${sp.id}"><img src="${esc(sp.image)}" alt="${esc(sp.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div class="sn">${esc(sp.name)}</div><div class="sp">${fmt(sp.pricePkr)}</div></button>`).join('')}</div></div>`:''}
-    ${(p.reviews&&p.reviews.length)?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-      <h4 style="font-size:15px;margin-bottom:8px">Customer Reviews</h4>
-      ${p.reviews.map(r=>`<div style="margin-bottom:10px"><b style="font-size:13.5px">${esc(r.name)}</b> <span style="color:#f5a623">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><p style="font-size:13.5px;line-height:1.55;margin-top:2px">${esc(r.text)}</p></div>`).join('')}
+    ${(p.supplierReviews&&p.supplierReviews.length)?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+      <h4 style="font-size:15px;margin-bottom:4px">Supplier-verified reviews</h4>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Real ratings from our supplier's verified buyers for this product.</p>
+      ${p.supplierReviews.map(r=>`<div style="margin-bottom:10px"><b style="font-size:13.5px">${esc(r.name)}</b> <span style="color:#f5a623">${'★'.repeat(Math.max(0,Math.min(5,Math.round(r.rating))))}${'☆'.repeat(5-Math.max(0,Math.min(5,Math.round(r.rating))))}</span>${r.date?` <span style="font-size:12px;color:var(--muted)">${esc(r.date)}</span>`:''}${r.text?`<p style="font-size:13.5px;line-height:1.55;margin-top:2px">${esc(r.text)}</p>`:''}</div>`).join('')}
+      <h4 style="font-size:15px;margin:14px 0 8px">Review this product</h4>
       <form id="reviewForm" style="margin-top:10px">
         <input class="f" id="rv-name" required placeholder="Your name" aria-label="Your name" style="margin-bottom:8px">
         <select class="f" id="rv-stars" aria-label="Star rating" style="margin-bottom:8px"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
