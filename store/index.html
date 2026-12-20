@@ -153,6 +153,565 @@ body.f2-intl .ye-announce,body.f2-intl .promo-strip,body.f2-intl #help,body.f2-i
 </header>
 <div class="price-strip" aria-label="Shop by price"><span class="ps-label">Shop by price:</span><button class="price-chip" type="button" data-pmin="" data-pmax="999">Under Rs 1,000</button><button class="price-chip" type="button" data-pmin="1000" data-pmax="1999">Rs 1,000 – 2,000</button><button class="price-chip" type="button" data-pmin="2000" data-pmax="2999">Rs 2,000 – 3,000</button><button class="price-chip" type="button" data-pmin="3000" data-pmax="4999">Rs 3,000 – 5,000</button><button class="price-chip" type="button" data-pmin="5000" data-pmax="">Rs 5,000+</button></div>
 <main id="main" tabindex="-1">
+<!-- BOOM v5.4 START (Almas pass 2026-12-20) -->
+<div id="boom" aria-label="MR PRO Boom storefront">
+<style>
+
+#boom *{box-sizing:border-box}
+#boom{--cream:#f7efe2;--ink:#171310;--burg:#5c1220;--em:#04392e;--gold:#ffb800;--orange:#ff6a00;--wa:#25d366}
+
+#boom{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;position:relative}
+#boom img{max-width:100%;display:block}
+#boom a{text-decoration:none;color:inherit}
+#boom button{font:inherit;cursor:pointer}
+/* top bar */
+#boom .topbar{position:sticky;top:0;z-index:50;background:rgba(23,19,16,.94);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+#boom .logo{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.5px;line-height:1}
+#boom .logo small{display:block;font-size:9px;letter-spacing:2.5px;color:var(--gold);font-weight:700}
+#boom .crown{width:30px;height:30px;flex:none}
+#boom .switch{margin-left:auto;display:flex;background:#2b241e;border-radius:999px;padding:3px}
+#boom .switch button{border:0;background:transparent;color:#cfc4b4;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;min-height:44px}
+#boom .switch button.on{background:var(--gold);color:#171310}
+#boom .trust{background:var(--ink);color:#f3e7cf;font-size:12.5px;font-weight:700;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:8px 14px;scrollbar-width:none}
+#boom .trust::-webkit-scrollbar{display:none}
+#boom .trust b{color:var(--gold)}
+/* hero worlds */
+#boom .world{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff}
+#boom .world .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+#boom .world .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.82) 100%)}
+#boom .giant{position:absolute;top:4%;left:0;right:0;text-align:center;white-space:nowrap;font-size:clamp(44px,17vw,190px);font-weight:1000;letter-spacing:-.02em;line-height:.9;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);text-transform:uppercase;pointer-events:none;will-change:transform}
+#boom .world-in{position:relative;z-index:2;padding:22px 18px 30px;max-width:760px}
+#boom .kicker{display:inline-block;background:var(--gold);color:#171310;font-weight:900;font-size:12px;letter-spacing:1.6px;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+#boom .world h1,.world h2{font-size:clamp(34px,9vw,64px);line-height:1.02;font-weight:1000;margin:14px 0 8px;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+#boom .world p{font-size:16.5px;line-height:1.45;color:#fdf6e9;max-width:34em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#boom .buybox{margin-top:18px;background:rgba(255,251,243,.97);color:var(--ink);clip-path:polygon(0 0,100% 8px,100% 100%,0 calc(100% - 8px));padding:20px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+#boom .buybox .nm{font-weight:900;font-size:16px;line-height:1.25}
+#boom .buybox .pr{font-size:26px;font-weight:1000;color:var(--burg)}
+#boom .buybox .pr small{font-size:13px;font-weight:800;color:#6b5d4f}
+#boom .buybox .cod{font-size:12.5px;font-weight:800;color:#146c43}
+#boom .cta{margin-left:auto;flex:none;border:0;border-radius:16px;padding:16px 20px;min-height:56px;font-weight:1000;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--orange),#e63e00);box-shadow:0 10px 26px rgba(230,62,0,.45);position:relative;overflow:hidden;animation:pulse 2.2s infinite}
+#boom .cta.green{background:linear-gradient(135deg,#0a7a5c,#04392e);box-shadow:0 10px 26px rgba(4,57,46,.5)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+#boom .cta::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+#boom .scrollhint{position:relative;z-index:2;text-align:center;color:#fff;font-weight:800;font-size:13px;padding:0 0 16px;opacity:.92}
+/* sections */
+#boom section{padding:44px 18px}
+#boom .sec-k{font-size:12px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--orange)}
+#boom .sec-t{font-size:clamp(30px,8vw,52px);font-weight:1000;line-height:1.05;margin:8px 0 6px}
+#boom .sec-s{color:#5d5042;font-size:16px;line-height:1.5;max-width:38em}
+/* spotlight v5.4: giant type BEHIND product, product sits in middle of type, letters cut behind it */
+#boom .spot{overflow:hidden;position:relative;color:#fff;margin:22px -18px 0;background:#0a0618}
+#boom .spot-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;pointer-events:none}
+#boom .spot-scene.on{opacity:1}
+#boom .spot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,2,16,.25),transparent 30%,transparent 62%,rgba(5,2,16,.72));pointer-events:none}
+#boom .spot-in{padding:26px 14px 26px;position:relative}
+#boom .spot-stage{position:relative;display:flex;align-items:center;justify-content:center;padding:10px 0 4px}
+#boom .spot-giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;white-space:nowrap;text-align:center;font-size:clamp(52px,24vw,170px);font-weight:1000;letter-spacing:-.03em;line-height:.9;text-transform:uppercase;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.78);pointer-events:none}
+#boom .spot-img{position:relative;z-index:2;display:block;width:auto;max-width:min(74vw,390px);max-height:56svh;object-fit:contain;margin:0 auto;filter:drop-shadow(0 38px 34px rgba(0,0,0,.65));transition:transform .35s,opacity .45s;will-change:transform}
+#boom .spot-nm{font-weight:900;font-size:19px;text-align:center;position:relative;z-index:2}
+#boom .spot-pr{text-align:center;font-size:34px;font-weight:1000;margin:4px 0 2px;position:relative;z-index:2}
+#boom .spot-cod{text-align:center;font-weight:800;font-size:13.5px;opacity:.95}
+#boom .spot .cta{display:block;margin:14px auto 4px;width:min(100%,340px);text-align:center}
+#boom .dots{display:flex;gap:8px;justify-content:center;padding:14px 0 4px;position:relative;z-index:2}
+#boom .dots button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:900}
+#boom .dots button.on{background:#fff;color:#171310}
+#boom .hot{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#171310;font-weight:1000;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:3}
+#boom .hot-tip{position:absolute;z-index:4;background:#fff;color:var(--ink);font-weight:800;font-size:13.5px;padding:10px 13px;box-shadow:0 14px 34px rgba(0,0,0,.35);max-width:230px;display:none}
+/* product rail: full-bleed poster tiles, no cards */
+#boom .rail{display:flex;gap:0;overflow-x:auto;margin:20px -18px 0;padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+#boom .rail::-webkit-scrollbar{display:none}
+#boom .pcard{flex:0 0 78vw;max-width:340px;scroll-snap-align:start;position:relative;background:var(--ink);color:#fff;overflow:hidden}
+#boom .pcard img{aspect-ratio:1;object-fit:cover;width:100%}
+#boom .pcard .in{position:relative;padding:0 16px 18px;margin-top:-34px;background:linear-gradient(180deg,transparent,var(--ink) 34px)}
+#boom .pcard .nm{font-weight:1000;font-size:19px;line-height:1.2;text-transform:uppercase;letter-spacing:.2px}
+#boom .pcard .pr{font-size:30px;font-weight:1000;color:var(--gold);margin:4px 0}
+#boom .pcard .cod{font-size:12.5px;font-weight:800;color:#7fe6ae}
+#boom .pcard .cta{width:100%;margin:12px 0 0;animation:none;text-align:center;display:block}
+/* services: full-bleed poster sections, no cards */
+#boom .svc{position:relative;margin:26px -18px 0;background:var(--em);color:#fff;overflow:hidden}
+#boom .svc img{width:100%;aspect-ratio:16/9;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+#boom .svc .in{padding:6px 18px 24px}
+#boom .svc h3{font-size:clamp(28px,7.5vw,40px);font-weight:1000;text-transform:uppercase;line-height:1.02}
+#boom .svc .pr{font-size:26px;font-weight:1000;color:var(--gold);margin:8px 0 2px}
+#boom .svc .note{font-size:13.5px;font-weight:700;color:#d8ecdf}
+#boom .svc .cta{width:100%;margin:14px 0 0;animation:none}
+#boom .fiverr{display:block;text-align:center;margin-top:10px;padding:13px;border:2px solid #1dbf73;font-weight:900;color:#7fe6ae;min-height:48px}
+#boom .wa{display:block;text-align:center;margin-top:10px;font-weight:800;color:#7fe6ae;padding:10px;min-height:44px}
+/* finder */
+#boom .finder{background:var(--ink);color:#fff;padding:28px 20px;margin:22px -18px 0;clip-path:polygon(0 0,100% 14px,100% 100%,0 calc(100% - 14px))}
+#boom .finder h3{font-size:26px;font-weight:1000}
+#boom .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+#boom .chips button{border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:13px 18px;font-weight:900;min-height:48px}
+#boom .chips button.on{background:var(--gold);color:#171310;border-color:var(--gold)}
+#boom .fresult{margin-top:8px}
+/* offers + trust */
+#boom .offer{border-top:3px solid var(--ink);padding:16px 2px 4px;margin-top:14px;font-weight:700;line-height:1.55;font-size:17px}
+#boom .offer b{color:var(--burg)}
+#boom .trustgrid{margin-top:24px;border-top:3px solid var(--ink)}
+#boom .trustgrid div{border-bottom:1px solid #d9c9a8;padding:14px 2px;font-weight:800;line-height:1.45;font-size:16px;display:flex;gap:12px;align-items:baseline}
+#boom .trustgrid span{font-size:20px;flex:none}
+#boom footer{background:var(--ink);color:#e9dcc4;padding:36px 18px 30px;line-height:1.6}
+#boom footer .big{font-size:30px;font-weight:1000;color:#fff}
+/* sticky buy bar */
+#boom .stickybar{position:fixed;left:10px;right:10px;bottom:78px;z-index:55;background:rgba(23,19,16,.96);color:#fff;border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .35s}
+#boom .stickybar.show{transform:none}
+#boom .stickybar .nm{font-weight:900;font-size:13.5px;line-height:1.25}
+#boom .stickybar .pr{font-weight:1000;font-size:18px;color:var(--gold)}
+#boom .stickybar .cta{animation:none;padding:14px 18px;min-height:52px}
+/* modal form */
+#boom .modal{position:fixed;inset:0;z-index:95;background:rgba(10,8,6,.72);display:none;align-items:flex-end;justify-content:center}
+#boom .modal.open{display:flex}
+#boom .sheet{background:#fff;width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:26px 26px 0 0;padding:24px 20px 30px}
+#boom .sheet h3{font-size:26px;font-weight:1000}
+#boom .sheet p{color:#5d5042;margin:6px 0 14px;line-height:1.5}
+#boom .sheet label{display:block;font-weight:900;margin:14px 0 6px}
+#boom .sheet input,.sheet select,.sheet textarea{width:100%;padding:15px;border:2px solid #e3d5bd;border-radius:14px;font:inherit;background:#fffdf8}
+#boom .sheet .cta{width:100%;margin:20px 0 0;animation:none}
+#boom .close{float:right;border:0;background:#f1e6d2;width:44px;height:44px;border-radius:50%;font-weight:1000}
+#boom .ok{display:none;background:#e7f7ee;border:2px solid #1dbf73;border-radius:16px;padding:16px;font-weight:800;margin-top:16px;line-height:1.5}
+body.f2-intl #boom .pk-only{display:none!important}
+body:not(.f2-intl) #boom .intl-only{display:none!important}
+@media(min-width:860px){#boom .world{min-height:96svh}#boom .world-in{margin:0 auto;width:100%}#boom .svc{margin-left:0;margin-right:0}#boom .pcard{flex-basis:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#boom h1,#boom h2,#boom h3,#boom p{margin:0}
+#boom .world h1,#boom .world h2{margin:14px 0 8px}
+#boom .sec-t{margin:8px 0 6px}
+#boom .sheet p{margin:6px 0 14px}
+
+</style>
+
+<header class="topbar">
+  <a class="logo" href="#boom-top" aria-label="MR PRO home">
+    <svg class="crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg>
+    <span>MR PRO<small>PRO PAKISTAN STORE</small></span>
+  </a>
+  <nav class="switch" aria-label="Country">
+    <button id="boom-swPk" type="button">🇵🇰 Pakistan</button>
+    <button id="boom-swIntl" type="button">🌍 International</button>
+  </nav>
+</header>
+<div class="trust pk-only"><span>✓ <b>Cash on Delivery</b> nationwide</span><span>✓ 7-Day Easy Return</span><span>✓ Free delivery over Rs 3,000</span><span>✓ <b>WELCOME10</b> = 10% off</span><span>✓ Secure checkout — pay cash on delivery</span></div>
+<div class="trust intl-only"><span>✓ <b>Free proposal first</b></span><span>✓ 50% advance, balance on delivery</span><span>✓ Honest prices, no hidden charges</span></div>
+
+<!-- WORLD 1: PHYSICAL (Pakistan) -->
+<div class="world pk-only" id="boom-top">
+  <img class="bg" src="/assets/boom-hero-physical-v5.webp" alt="Karaoke speaker, microphone, smartwatch and earbuds floating — Pro Pakistan store" fetchpriority="high">
+  <div class="shade"></div>
+  <div class="giant" data-para="-14" style="font-size:clamp(38px,14.5vw,170px);letter-spacing:-.03em">KHAREEDO</div>
+  <div class="world-in">
+    <span class="kicker">Physical Products · Pakistan</span>
+    <h1>Pehle product,<br>phir paisay.</h1>
+    <p>191 mobile accessories, Cash on Delivery poore Pakistan mein. Jo pasand aaye, abhi order karo — paisay delivery par.</p>
+    <div class="buybox">
+      <div>
+        <div class="nm">K12 Karaoke Bluetooth Speaker with Wireless Mic</div>
+        <div class="pr">Rs 3,340 <small>· FREE delivery</small></div>
+        <div class="cod">✓ Cash on Delivery · 7-Day Easy Return</div>
+      </div>
+      <a class="cta" href="#p-158">Buy Now</a>
+    </div>
+  </div>
+  <div class="scrollhint">↓ Neeche digital skills bhi hain — business online karo</div>
+</div>
+
+<!-- WORLD 2: DIGITAL (both, hero for International) -->
+<div class="world" id="boom-digital">
+  <img class="bg" src="/assets/boom-hero-digital-v5.webp" alt="Smartphone with online store and golden crown — MR PRO digital skills" loading="lazy">
+  <div class="shade"></div>
+  <div class="giant" data-para="-14">ONLINE</div>
+  <div class="world-in">
+    <span class="kicker">Digital Skills · MR PRO</span>
+    <h2 class="pk-only">Apka business,<br>online.</h2>
+    <h2 class="intl-only">Your business,<br>online.</h2>
+    <p class="pk-only">Website, online store, graphic designing, Canva Pro. Pehle free proposal — phir faisla. 50% advance, baqi delivery par.</p>
+    <p class="intl-only">Websites, online stores and graphic design for your business. Free proposal first — 50% advance, balance on delivery.</p>
+    <div class="buybox">
+      <div>
+        <div class="nm pk-only">Website Development</div>
+        <div class="nm intl-only">Website Development</div>
+        <div class="pr pk-only">From Rs 29,999</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="cod pk-only">✓ Free proposal pehle · koi payment nahi pehle step par</div>
+        <div class="cod intl-only">✓ Free proposal first · no payment to start</div>
+      </div>
+      <button class="cta green" type="button" data-proposal="Website Development">Get Free Proposal</button>
+    </div>
+  </div>
+  <div class="scrollhint pk-only">↓ Spotlight products — swipe karo, price hamesha saamne</div>
+  <div class="scrollhint intl-only">↓ All digital services — pick yours</div>
+</div>
+
+<!-- SPOTLIGHT (Pakistan) -->
+<section class="pk-only" id="boom-spotlight">
+  <div class="sec-k">Spotlight · Best Products Pehle</div>
+  <h2 class="sec-t">Swipe karo.<br>Price saamne hai.</h2>
+  <p class="sec-s">Har product asal photo, asal price, Cash on Delivery. Pasand aaya to ek tap — Buy Now.</p>
+  <div class="spot" id="boom-spotBox">
+    <img class="spot-scene on" id="boom-sceneA" src="/assets/boom-scene-p274.webp" alt="" aria-hidden="true">
+    <img class="spot-scene" id="boom-sceneB" src="" alt="" aria-hidden="true">
+    <div class="spot-in">
+      <div class="spot-stage" id="boom-spotStage">
+        <div class="spot-giant" id="boom-spotGiant">RING LIGHT</div>
+        <img class="spot-img" id="boom-spotImg" src="/assets/boom-p274-cut.webp" alt="Spotlight product">
+        <button class="hot" id="boom-hot1" type="button" style="top:16%;left:14%" aria-label="Feature">+</button>
+        <button class="hot" id="boom-hot2" type="button" style="bottom:18%;right:14%" aria-label="Feature">+</button>
+        <div class="hot-tip" id="boom-hotTip"></div>
+      </div>
+      <div class="spot-nm" id="boom-spotNm"></div>
+      <div class="spot-pr" id="boom-spotPr"></div>
+      <div class="spot-cod">✓ Cash on Delivery · 7-Day Easy Return · Supplier-verified reviews product page par</div>
+      <a class="cta" id="boom-spotBuy" href="#">Buy Now — COD</a>
+      <div class="dots" id="boom-spotDots"></div>
+    </div>
+  </div>
+  <div class="rail" id="boom-rail"></div>
+  <p class="sec-s" style="margin-top:10px">Poora store: <a href="#products" style="font-weight:900;color:var(--burg)">191 products dekho →</a> · Checkout sirf 4 field: naam, phone, address, city.</p>
+</section>
+
+<!-- DIGITAL SERVICES -->
+<section id="boom-services">
+  <div class="sec-k">Digital Skills · Premium</div>
+  <h2 class="sec-t pk-only">Faida pehle:<br>customers online.</h2>
+  <h2 class="sec-t intl-only">Benefit first:<br>customers online.</h2>
+  <p class="sec-s pk-only">Har service free proposal se shuru hoti hai. 50% advance, baqi delivery par. Practical AI tools ke saath kaam — koi certification claim nahi, sirf asal kaam.</p>
+  <p class="sec-s intl-only">Every service starts with a free proposal. 50% advance, balance on delivery. Practical AI tools — no certification claims, just real work.</p>
+  <div class="svc-grid">
+    <article class="svc">
+      <img src="/assets/boom-svc-website-poster.webp" alt="Website Development" loading="lazy">
+      <div class="in">
+        <h3>Website Development</h3>
+        <div class="pr pk-only">From Rs 29,999</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="note pk-only">Free proposal pehle · 50% advance, baqi delivery par</div>
+        <div class="note intl-only">Free proposal first · 50% advance, balance on delivery</div>
+        <button class="cta green" type="button" data-proposal="Website Development">Get Free Proposal</button>
+        <a class="fiverr" href="https://www.fiverr.com/muhammadalma448/design-a-modern-responsive-business-website-for-your-company" target="_blank" rel="noopener">Order safely on Fiverr</a>
+        <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20Website%20Development%20ki%20free%20proposal%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+      </div>
+    </article>
+    <article class="svc">
+      <img src="/assets/boom-svc-store-poster.webp" alt="Online Store Development" loading="lazy">
+      <div class="in">
+        <h3>Online Store Development</h3>
+        <div class="pr pk-only">Price free proposal mein confirm</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="note pk-only">Free proposal pehle · 50% advance, baqi delivery par</div>
+        <div class="note intl-only">Free proposal first · 50% advance, balance on delivery</div>
+        <button class="cta green" type="button" data-proposal="Online Store Development">Get Free Proposal</button>
+        <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20Online%20Store%20Development%20ki%20free%20proposal%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+      </div>
+    </article>
+    <article class="svc">
+      <img src="/assets/boom-svc-graphic-poster.webp" alt="Graphic Designing" loading="lazy">
+      <div class="in">
+        <h3>Graphic Designing</h3>
+        <div class="pr pk-only">From Rs 15,999</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="note pk-only">Free proposal pehle · 50% advance, baqi delivery par</div>
+        <div class="note intl-only">Free proposal first · 50% advance, balance on delivery</div>
+        <button class="cta green" type="button" data-proposal="Graphic Designing">Get Free Proposal</button>
+        <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20Graphic%20Designing%20ki%20free%20proposal%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+      </div>
+    </article>
+    <article class="svc">
+      <img src="/assets/boom-svc-canva-poster.webp" alt="Canva Pro — same-day activation" loading="lazy">
+      <div class="in">
+        <h3>Canva Pro</h3>
+        <div class="pr pk-only">From Rs 99 / 7 days</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="note pk-only">Same-day activation · Rs 250/month · Rs 1,000/year</div>
+        <div class="note intl-only">Same-day activation</div>
+        <button class="cta green" type="button" data-proposal="Canva Pro">Get Free Proposal</button>
+        <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20Canva%20Pro%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+      </div>
+    </article>
+    <article class="svc">
+      <img src="/assets/boom-svc-qr-poster.webp" alt="QR Code Generation" loading="lazy">
+      <div class="in">
+        <h3>QR Code Generation</h3>
+        <div class="pr pk-only">Price free proposal mein confirm</div>
+        <div class="pr intl-only">Confirm price in your free proposal</div>
+        <div class="note pk-only">Free proposal pehle · 50% advance, baqi delivery par</div>
+        <div class="note intl-only">Free proposal first · 50% advance, balance on delivery</div>
+        <button class="cta green" type="button" data-proposal="QR Code Generation">Get Free Proposal</button>
+        <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20QR%20Code%20Generation%20ki%20free%20proposal%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FINDER -->
+<section id="boom-finder">
+  <div class="sec-k">2-Tap Finder</div>
+  <h2 class="sec-t pk-only">Do tap.<br>Sahi cheez saamne.</h2>
+  <h2 class="sec-t intl-only">Two taps.<br>Right service, instantly.</h2>
+  <div class="finder pk-only">
+    <h3>Product chahiye? Use batao:</h3>
+    <div class="chips" id="boom-useChips"></div>
+    <h3>Budget?</h3>
+    <div class="chips" id="boom-budChips"></div>
+    <div class="fresult" id="boom-prodResult"></div>
+  </div>
+  <div class="finder">
+    <h3 class="pk-only">Business hai? Type batao:</h3>
+    <h3 class="intl-only">Your business type?</h3>
+    <div class="chips" id="boom-bizChips"></div>
+    <h3 class="pk-only">Kya chahiye?</h3>
+    <h3 class="intl-only">What do you need?</h3>
+    <div class="chips" id="boom-needChips"></div>
+    <div class="fresult" id="boom-bizResult"></div>
+  </div>
+</section>
+
+<!-- OFFERS + TRUST -->
+<section id="boom-offers">
+  <div class="sec-k">Offers · Asal, Koi Jhoot Nahi</div>
+  <h2 class="sec-t pk-only">Jo likha hai,<br>wahi milega.</h2>
+  <h2 class="sec-t intl-only">What you see<br>is what you get.</h2>
+  <div class="pk-only">
+    <div class="offer"><b>WELCOME10</b> — poore order par 10% off, koi minimum nahi.</div>
+    <div class="offer"><b>FREESHIP</b> — Rs 1,500+ order par free delivery. Rs 3,000+ par delivery wese hi free.</div>
+    <div class="offer"><b>2+ items</b> — extra 5% off cart mein khud lag jata hai.</div>
+    <div class="offer"><b>Year-End Sale</b> — 31 December 2026 tak.</div>
+  </div>
+  <div class="intl-only">
+    <div class="offer"><b>Free proposal first</b> — know exactly what you get before you pay.</div>
+    <div class="offer"><b>50% advance</b>, balance only on delivery.</div>
+  </div>
+  <div class="trustgrid">
+    <div><span>💵</span><span class="pk-only">Cash on Delivery — pehle product, phir paisay</span><span class="intl-only">50% advance, balance on delivery</span></div>
+    <div><span>↩️</span><span class="pk-only">7-Day Easy Return</span><span class="intl-only">Free proposal before any payment</span></div>
+    <div><span>⭐</span><span class="pk-only">Supplier-verified reviews — label ke saath, asal ratings</span><span class="intl-only">Honest prices, no hidden charges</span></div>
+    <div><span>👑</span>Designed by Muhammad Almas</div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">MR PRO 👑</div>
+  <p class="pk-only">Pro Pakistan Store — mobile accessories, Cash on Delivery nationwide.<br>MR PRO Digital Skills — website, store, design, Canva Pro.<br>Designed by Muhammad Almas.</p>
+  <p class="intl-only">MR PRO Digital Skills — websites, online stores, graphic design.<br>Designed by Muhammad Almas.</p>
+  <p style="margin-top:14px"><button class="cta green" type="button" data-proposal="General">Get Free Proposal</button></p>
+</footer>
+
+<div class="stickybar" id="boom-stickyBar">
+  <div>
+    <div class="nm" id="boom-sbNm">K12 Karaoke Speaker</div>
+    <div class="pr" id="boom-sbPr">Rs 3,340 · COD</div>
+  </div>
+  <a class="cta" id="boom-sbBtn" href="#p-158">Buy Now</a>
+</div>
+
+<div class="modal" id="boom-modal" role="dialog" aria-modal="true" aria-label="Free proposal form">
+  <div class="sheet">
+    <button class="close" id="boom-modalClose" type="button" aria-label="Close">✕</button>
+    <h3>Get Free Proposal</h3>
+    <p class="pk-only">Form bharo, hum proposal bhejenge. Pehle step par koi payment nahi. 50% advance sirf kaam shuru honay par, baqi delivery par.</p>
+    <p class="intl-only">Fill this in and we will send your free proposal. No payment to start. 50% advance only when work begins, balance on delivery.</p>
+    <form id="boom-propForm">
+      <label for="boom-fName">Name / Naam *</label>
+      <input id="boom-fName" required autocomplete="name">
+      <label for="boom-fBiz">Business type</label>
+      <select id="boom-fBiz"><option>Salon</option><option>Restaurant / Cafe</option><option>Travel Agency</option><option>Shop / Store</option><option>Academy</option><option>Other</option></select>
+      <label for="boom-fSvc">Service *</label>
+      <select id="boom-fSvc"><option>Website Development</option><option>Online Store Development</option><option>Graphic Designing</option><option>Canva Pro</option><option>QR Code Generation</option><option>General</option></select>
+      <label for="boom-fContact">Phone / WhatsApp / Email *</label>
+      <input id="boom-fContact" required autocomplete="tel">
+      <label for="boom-fMsg">Message</label>
+      <textarea id="boom-fMsg" rows="3"></textarea>
+      <button class="cta green" type="submit">Send — Free Proposal</button>
+      <div class="ok" id="boom-formErr" style="background:#fdecea;border-color:#d92d20">✕ Request nahi gayi — internet ya server masla hai. Dobara "Send" dabayein, ya neeche WhatsApp par chat karein. / Sending failed — please try again or chat on WhatsApp below.</div>
+      <div class="ok" id="boom-formOk">✓ Shukriya! Aapki request mil gayi. Hum jald proposal bhejenge. / Thank you — request received, proposal coming soon.</div>
+      <a class="wa" href="https://wa.me/923114917370?text=Assalam-o-Alaikum!%20Mujhe%20free%20proposal%20chahiye." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+    </form>
+  </div>
+</div>
+
+</div>
+<script>
+
+(function(){
+"use strict";
+var root=document.getElementById("boom");var $=function(s){return root.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))};
+/* ---------- country: live f2 mechanism is source of truth ---------- */
+function isIntl(){return document.body.classList.contains('f2-intl')}
+function syncSwitch(){
+  $('#boom-swPk').classList.toggle('on',!isIntl());
+  $('#boom-swIntl').classList.toggle('on',isIntl());
+  updateSticky();
+}
+$('#boom-swPk').addEventListener('click',function(){var b=document.getElementById('f2SwPk');if(b)b.click();setTimeout(syncSwitch,30)});
+$('#boom-swIntl').addEventListener('click',function(){var b=document.getElementById('f2SwIntl');if(b)b.click();setTimeout(syncSwitch,30)});
+new MutationObserver(syncSwitch).observe(document.body,{attributes:true,attributeFilter:['class']});
+syncSwitch();
+/* ---------- spotlight + rail (real products, real prices) ---------- */
+var SPOT=[
+ {id:274,giant:'RING LIGHT',nm:'RGB LED Soft Ring Light MJ30',pr:2106,img:'/assets/boom-p274-cut.webp',poster:'/assets/boom-p274-poster-640.webp',scene:'/assets/boom-scene-p274.webp',bg:'linear-gradient(160deg,#3b0a4a,#12041c)',f:['RGB multi-colour light','Soft light — video aur photos ke liye']},
+ {id:93,giant:'AIR31',nm:'Air31 TWS Wireless Earbuds',pr:1260,img:'/assets/boom-p93-cut.webp',poster:'/assets/boom-p93-poster-640.webp',scene:'/assets/boom-scene-p93.webp',bg:'linear-gradient(160deg,#063a4a,#03141c)',f:['Transparent case','Touch control']},
+ {id:98,giant:'POWER',nm:'VEN-DENS 10000mAh Power Bank',pr:3405,img:'/assets/boom-p98-cut.webp',poster:'/assets/boom-p98-poster-640.webp',scene:'/assets/boom-scene-p98.webp',bg:'linear-gradient(160deg,#4a2c06,#1c1003)',f:['10000mAh capacity','Charging cable saath']},
+ {id:90,mw:50,giant:'AIRPODS',nm:'TWS AirPods Pro 2 Wireless Earbuds',pr:1390,img:'/assets/boom-p90-cut.webp',poster:'/assets/boom-p90-poster-640.webp',scene:'/assets/boom-scene-p90.webp',bg:'linear-gradient(160deg,#123a2a,#04150e)',f:['Popup pairing','Clear calls, deep bass']},
+ {id:265,mw:43,giant:'SPEAKER',nm:'Compact X1 Bluetooth Speaker',pr:1130,img:'/assets/boom-p265-cut.webp',poster:'/assets/boom-p265-poster-640.webp',scene:'/assets/boom-scene-p265.webp',bg:'linear-gradient(160deg,#5c1220,#1c040a)',f:['Bluetooth 5.0','Compact size, bara sound']}
+];
+var RAIL=SPOT.concat([
+ {id:276,nm:'MEMO Gaming Finger Sleeves',pr:1196,img:'/assets/boom-p276-poster-640.webp'},
+ {id:266,nm:'BT-E20 ENC Neckband',pr:2301,img:'/assets/boom-p266-poster-640.webp'},
+ {id:191,nm:'Q88 Bluetooth Headset',pr:2506,img:'/assets/boom-p191-poster-640.webp'}
+]);
+var si=0,timer=null;
+function money(n){return 'Rs '+n.toLocaleString('en-US')}
+function fitGiant(){
+  var g=$('#boom-spotGiant'),stage=$('#boom-spotStage');
+  g.style.fontSize='';
+  var maxW=stage.clientWidth,size=parseFloat(getComputedStyle(g).fontSize);
+  while(g.scrollWidth>maxW&&size>30){size-=2;g.style.fontSize=size+'px'}
+}
+window.addEventListener('resize',fitGiant);
+function showSpot(i){
+  si=(i+SPOT.length)%SPOT.length;var p=SPOT[si];
+  var sA=$('#boom-sceneA'),sB=$('#boom-sceneB'),cur=sA.classList.contains('on')?sA:sB,nxt=cur===sA?sB:sA;
+  if(!cur.src.endsWith(p.scene)){nxt.src=p.scene;nxt.classList.add('on');cur.classList.remove('on')}
+  var g=$('#boom-spotGiant');g.textContent=p.giant;fitGiant();
+  var im=$('#boom-spotImg');im.src=p.img;im.alt=p.nm;im.style.maxWidth=p.mw?('min('+p.mw+'vw,390px)'):'';
+  $('#boom-spotNm').textContent=p.nm;
+  $('#boom-spotPr').textContent=money(p.pr)+(p.pr>=3000?' · FREE delivery':'');
+  $('#boom-spotBuy').href='#p-'+p.id;
+  $('#boom-hotTip').style.display='none';
+  $$('#spotDots button').forEach(function(b,j){b.classList.toggle('on',j===si)});
+  updateSticky();
+}
+SPOT.forEach(function(p,j){
+  var b=document.createElement('button');b.type='button';b.textContent=j+1;b.setAttribute('aria-label',p.nm);
+  b.addEventListener('click',function(){showSpot(j);restart()});
+  $('#boom-spotDots').appendChild(b);
+});
+function restart(){clearInterval(timer);timer=setInterval(function(){showSpot(si+1)},5200)}
+var tx=null;
+$('#boom-spotBox').addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+$('#boom-spotBox').addEventListener('touchend',function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>42){showSpot(si+(dx<0?1:-1));restart()}
+},{passive:true});
+[['#boom-hot1',0],['#boom-hot2',1]].forEach(function(pair){
+  $(pair[0]).addEventListener('click',function(){
+    var tip=$('#boom-hotTip');tip.textContent='✓ '+SPOT[si].f[pair[1]];
+    tip.style.display='block';tip.style.left='12%';tip.style.top=pair[1]?'auto':'8%';tip.style.bottom=pair[1]?'8%':'auto';
+  });
+});
+var simg=$('#boom-spotImg');
+simg.addEventListener('pointermove',function(e){
+  var r=simg.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  simg.style.transform='perspective(700px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) scale(1.03)';
+});
+simg.addEventListener('pointerleave',function(){simg.style.transform=''});
+$('#boom-rail').innerHTML=RAIL.map(function(p){
+  return '<article class="pcard"><img src="'+(p.poster||p.img)+'" alt="'+p.nm+'" loading="lazy"><div class="in">'+
+  '<div class="nm">'+p.nm+'</div><div class="pr">'+money(p.pr)+'</div>'+
+  '<div class="cod">✓ Cash on Delivery'+(p.pr>=3000?' · FREE delivery':'')+'</div>'+
+  '<a class="cta" href="https://www.mrproofficial.online/store#p-'+p.id+'">Buy Now</a></div></article>';
+}).join('');
+showSpot(0);restart();
+/* ---------- finder ---------- */
+var USES={'Music':[158,93,90,265],'Gaming':[276,191,93],'Travel':[98,266,93],'Content':[274,158,265],'Study':[266,98,191]};
+var PRODS={158:{nm:'K12 Karaoke Speaker with Mic',pr:3340},93:{nm:'Air31 TWS Earbuds',pr:1260},90:{nm:'AirPods Pro 2 Earbuds',pr:1390},265:{nm:'Compact X1 Speaker',pr:1130},276:{nm:'MEMO Gaming Finger Sleeves',pr:1196},191:{nm:'Q88 Bluetooth Headset',pr:2506},98:{nm:'VEN-DENS 10000mAh Power Bank',pr:3405},266:{nm:'BT-E20 ENC Neckband',pr:2301},274:{nm:'RGB Ring Light MJ30',pr:2106}};
+var use=null,bud=null;
+function chips(el,items,fn){
+  items.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.textContent=t;
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(el.children,function(c){c.classList.remove('on')});
+      b.classList.add('on');fn(t);
+    });el.appendChild(b);
+  });
+}
+function prodResult(){
+  if(!use||!bud)return;
+  var max=bud==='Rs 1,000 tak'?1000:(bud==='Rs 1,000–2,000'?2000:999999);
+  var list=USES[use].filter(function(id){return PRODS[id].pr<=max}).slice(0,3);
+  if(!list.length)list=USES[use].slice(0,3);
+  $('#boom-prodResult').innerHTML=list.map(function(id){
+    var p=PRODS[id];
+    return '<div class="buybox" style="margin-top:12px"><div><div class="nm">'+p.nm+'</div>'+
+    '<div class="pr">'+money(p.pr)+'</div><div class="cod">✓ Cash on Delivery</div></div>'+
+    '<a class="cta" href="https://www.mrproofficial.online/store#p-'+id+'">Buy Now</a></div>';
+  }).join('');
+}
+chips($('#boom-useChips'),Object.keys(USES),function(t){use=t;prodResult()});
+chips($('#boom-budChips'),['Rs 1,000 tak','Rs 1,000–2,000','Rs 2,000+'],function(t){bud=t;prodResult()});
+var biz=null,need=null;
+var NEEDS={'Website':['Website Development','From Rs 29,999','Confirm price in your free proposal'],'Online Store':['Online Store Development','Price free proposal mein confirm','Confirm price in your free proposal'],'Design':['Graphic Designing','From Rs 15,999','Confirm price in your free proposal'],'Canva Pro':['Canva Pro','From Rs 99 / 7 days','Confirm price in your free proposal'],'QR Code':['QR Code Generation','Price free proposal mein confirm','Confirm price in your free proposal']};
+function bizResult(){
+  if(!biz||!need)return;
+  var n=NEEDS[need],intl=isIntl();
+  $('#boom-bizResult').innerHTML='<div class="buybox" style="margin-top:12px"><div>'+
+    '<div class="nm">'+n[0]+' — '+biz+'</div>'+
+    '<div class="pr">'+(intl?n[2]:n[1])+'</div>'+
+    '<div class="cod">'+(intl?'✓ Free proposal first · 50% advance, balance on delivery':'✓ Free proposal pehle · 50% advance, baqi delivery par')+'</div></div>'+
+    '<button class="cta green" type="button" data-proposal="'+n[0]+'">Get Free Proposal</button></div>';
+  bindProposal();
+}
+chips($('#boom-bizChips'),['Salon','Restaurant','Travel','Shop','Academy','Other'],function(t){biz=t;bizResult()});
+chips($('#boom-needChips'),Object.keys(NEEDS),function(t){need=t;bizResult()});
+/* ---------- proposal modal ---------- */
+function bindProposal(){
+  $$('[data-proposal]').forEach(function(b){
+    if(b._bound)return;b._bound=true;
+    b.addEventListener('click',function(){
+      $('#boom-fSvc').value=b.getAttribute('data-proposal');
+      $('#boom-modal').classList.add('open');
+    });
+  });
+}
+bindProposal();
+$('#boom-modalClose').addEventListener('click',function(){$('#boom-modal').classList.remove('open')});
+$('#boom-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+$('#boom-propForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=this.querySelector('button[type=submit]');
+  $('#boom-formOk').style.display='none';$('#boom-formErr').style.display='none';
+  btn.disabled=true;var oldTxt=btn.textContent;btn.textContent='Sending…';
+  var data={_subject:'MR PRO Free Proposal Request',name:$('#boom-fName').value,business:$('#boom-fBiz').value,
+    service:$('#boom-fSvc').value,contact:$('#boom-fContact').value,message:$('#boom-fMsg').value,
+    country:isIntl()?'International':'Pakistan'};
+  fetch('https://formsubmit.co/ajax/prostdio.offical@gmail.com',{method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(j){
+    if(!j||String(j.success)!=='true')throw new Error('not accepted');
+    $('#boom-formOk').style.display='block';
+  })
+  .catch(function(){$('#boom-formErr').style.display='block'})
+  .then(function(){btn.disabled=false;btn.textContent=oldTxt});
+});
+/* ---------- sticky buy bar + parallax ---------- */
+function updateSticky(){
+  var intl=isIntl();
+  if(intl){
+    $('#boom-sbNm').textContent='Website Development';
+    $('#boom-sbPr').textContent='Free proposal first';
+    var b=$('#boom-sbBtn');b.textContent='Get Free Proposal';b.href='#boom-services';b.classList.add('green');
+  }else{
+    var p=SPOT[si];
+    $('#boom-sbNm').textContent=p.nm;
+    $('#boom-sbPr').textContent=money(p.pr)+' · COD';
+    var b2=$('#boom-sbBtn');b2.textContent='Buy Now';b2.href='#p-'+p.id;b2.classList.remove('green');
+  }
+}
+window.addEventListener('scroll',function(){
+  $('#boom-stickyBar').classList.toggle('show',window.scrollY>520);
+  $$('[data-para]').forEach(function(el){
+    var r=el.parentElement.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight)el.style.transform='translateY('+(-r.top*0.14)+'px)';
+  });
+},{passive:true});
+updateSticky();
+})();
+
+</script>
+<!-- BOOM v5.4 END -->
+
 <section id="f2" aria-label="2-Tap Finder">
 <div class="f2-top">
   <div class="f2-brand">MR <span>PRO</span> · Digital + Store</div>
