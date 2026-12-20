@@ -1010,13 +1010,33 @@ if(saved==='pk'||saved==='intl'){
  applyView(saved,saved==='pk'?'Aap ki saved choice: Pakistan view (PKR). Badalna ho to upar switch dabayein.':'Your saved choice: International view (USD). Change anytime with the switch above.');
 }else{
  applyView('pk','Location check ho rahi hai… Pakistan view dikha rahe hain, upar se badal sakte hain.');
- var done=function(country){
-  if(!country)return;
-  if(country==='PK'){$('f2Geo').textContent='Lagta hai aap Pakistan se hain — digital + physical dono, prices PKR mein. Galat hai to International dabayein.';}
-  else{applyView('intl','Looks like you are visiting from outside Pakistan — digital services only, prices in USD. In Pakistan? Tap Pakistan above.');}
+ var geoT0=Date.now();
+ var manualChoice=function(){try{var s=localStorage.getItem('mrpro-view');return s==='pk'||s==='intl';}catch(e){return false;}};
+ var geoCode=function(url){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},2500):null;
+  return fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){
+   if(timer)clearTimeout(timer);
+   if(!r.ok)return null;
+   return r.json();
+  }).then(function(d){
+   if(!d||d.success===false)return null;
+   var c=d.country_code;
+   return (typeof c==='string'&&/^[A-Z]{2}$/.test(c))?c:null;
+  }).catch(function(){if(timer)clearTimeout(timer);return null;});
  };
- fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){done(d&&d.country_code);})
- .catch(function(){fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){done(d&&d.country_code);}).catch(function(){});});
+ var pkMsg='Lagta hai aap Pakistan se hain — digital + physical dono, prices PKR mein. Galat hai to International dabayein.';
+ var intlMsg='Looks like you are visiting from outside Pakistan — digital services only, prices in USD. In Pakistan? Tap Pakistan above.';
+ geoCode('https://ipwho.is/').then(function(c1){
+  if(c1==='PK'){if(!manualChoice())$('f2Geo').textContent=pkMsg;return null;}
+  return geoCode('https://ipapi.co/json/').then(function(c2){
+   if(manualChoice())return;
+   if(Date.now()-geoT0>6000)return;
+   if(c1&&c1!=='PK'&&c2!=='PK'){applyView('intl',intlMsg);}
+   else if(!c1&&c2&&c2!=='PK'){applyView('intl',intlMsg);}
+   else if(c1||c2){$('f2Geo').textContent=pkMsg;}
+  });
+ });
 }
 })();
 
