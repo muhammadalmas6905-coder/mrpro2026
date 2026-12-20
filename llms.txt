@@ -19,6 +19,10 @@ How a service project works:
 2. MR PRO replies with a free proposal confirming exact price and delivery time — no obligation, nothing to pay yet.
 3. Approve the proposal and pay the 50% advance; work begins. Real human support continues after delivery.
 
+## Digital vs physical split on the store page
+
+The store page (https://mrproofficial.online/store) opens with story-style quick navigation: Digital Skills, Digital Products, Physical Products and Offers. Visitors in Pakistan see digital services plus physical products with PKR prices and Cash on Delivery. Visitors outside Pakistan see only digital skills and digital products with USD prices (Website Development from USD 149, Graphic Designing from USD 79; QR Code Generation, Online Store Development and Canva Pro prices confirmed on WhatsApp). A manual Pakistan / International switch is always visible. A 2-Tap Finder helps business owners pick a service and Pakistani shoppers pick products by use-case and budget.
+
 ## Canva Pro subscriptions
 
 Canva Pro activated on the customer's own email, usually the same day:
