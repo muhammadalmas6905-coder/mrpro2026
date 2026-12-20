@@ -110,7 +110,24 @@ gtag('js',new Date());gtag('config','G-8X4WRCZQKJ');</script>
 .f2-offers b{color:#7a1f2b}
 .f2-note{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
 .f2-hidden{display:none!important}
-body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl #deals,body.f2-intl #drop,body.f2-intl #kits,body.f2-intl #featured-creative,body.f2-intl #buildkit,body.f2-intl #products,body.f2-intl #compare,body.f2-intl .cat-row,body.f2-intl .price-strip,body.f2-intl .temu-strip{display:none!important}
+body.f2-intl .ye-announce,body.f2-intl .promo-strip,body.f2-intl #help,body.f2-intl .bottom-nav,body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl #deals,body.f2-intl #drop,body.f2-intl #kits,body.f2-intl #featured-creative,body.f2-intl #buildkit,body.f2-intl #products,body.f2-intl #compare,body.f2-intl .cat-row,body.f2-intl .price-strip,body.f2-intl .temu-strip{display:none!important}
+
+.svc-proposal{display:block;width:100%;text-align:center;background:#0B3D2E;color:#FFF7E8;font-weight:800;font-size:15px;padding:14px 16px;border:0;border-radius:999px;cursor:pointer;min-height:50px;font-family:inherit}
+.svc-proposal:active{transform:scale(.98)}
+.svc-wa-small{display:block;text-align:center;margin-top:9px;font-size:12.5px;color:#5b6b62;text-decoration:underline}
+.prop-overlay{position:fixed;inset:0;background:rgba(6,20,14,.72);z-index:400;display:none;align-items:flex-end;justify-content:center}
+.prop-overlay.open{display:flex}
+.prop-sheet{background:#FFF9EE;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px 20px 28px;box-sizing:border-box}
+@media(min-width:640px){.prop-overlay{align-items:center}.prop-sheet{border-radius:22px}}
+.prop-sheet h3{margin:0 0 4px;font-size:22px;color:#0B3D2E}
+.prop-sheet p{margin:0 0 14px;font-size:13.5px;color:#5b6b62;line-height:1.5}
+.prop-sheet label{display:block;font-size:13px;font-weight:700;color:#0B3D2E;margin:12px 0 5px}
+.prop-sheet input,.prop-sheet select,.prop-sheet textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #d8cdb4;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;min-height:48px}
+.prop-submit{width:100%;margin-top:18px;background:#0B3D2E;color:#FFF7E8;font-weight:800;font-size:16px;padding:15px;border:0;border-radius:999px;cursor:pointer;min-height:54px;font-family:inherit}
+.prop-close{float:right;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#0B3D2E;padding:4px 8px;min-width:44px;min-height:44px}
+.prop-ok{text-align:center;padding:26px 6px}
+.prop-ok .tick{font-size:52px}
+.f2-proposal{display:block;width:100%;text-align:center;background:#0B3D2E;color:#FFF7E8;font-weight:800;font-size:15.5px;padding:15px 16px;border:0;border-radius:999px;cursor:pointer;min-height:52px;font-family:inherit;margin-top:12px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -407,16 +424,17 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 </div>
 </section>
 <section id="services">
-<div class="sec-head"><h2><svg class="svc-crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg> MR PRO Digital Services</h2><span class="sub">Products ke saath services bhi — sirf 50% advance par order karein</span></div>
+<div class="sec-head"><h2><svg class="svc-crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg> MR PRO Digital Services</h2><span class="sub" id="svcSub" data-pk="Products ke saath services bhi — sirf 50% advance par order karein" data-intl="Digital services for your business — start with a free proposal, only 50% advance">Products ke saath services bhi — sirf 50% advance par order karein</span></div>
 <div class="svc-grid">
 <article class="svc-card">
 <div class="svc-media"><img src="/assets/svc-qr-poster.webp" alt="Customer scanning a QR code stand in a premium shop" width="760" height="428" loading="lazy" decoding="async"><span class="svc-badge"><svg class="svc-crown" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFB800" d="M3 24 L5 9 L11 15 L16 5 L21 15 L27 9 L29 24 Z"/><rect x="3" y="25" width="26" height="3" rx="1.5" fill="#FF6A00"/></svg>MR PRO Service</span></div>
 <div class="svc-body">
 <h3>QR Code Generation</h3>
 <p>Custom QR codes for your shop, menu, payments and social links — scan-ready design, print-ready file.</p>
-<div class="svc-price">Price confirm karein</div>
-<div class="svc-advance">Sirf 50% advance, baqi delivery par</div>
-<a class="svc-order" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20QR%20Code%20Generation%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="svc-price" data-pk="Price confirm karein" data-intl="Confirm price in your free proposal">Price confirm karein</div>
+<div class="svc-advance" data-pk="Sirf 50% advance, baqi delivery par" data-intl="Only 50% advance, balance on delivery">Sirf 50% advance, baqi delivery par</div>
+<button type="button" class="svc-proposal" data-service="QR Code Generation">Get Free Proposal</button>
+<a class="svc-wa-small" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20QR%20Code%20Generation%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
 </div>
 </article>
 <article class="svc-card">
@@ -424,9 +442,10 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 <div class="svc-body">
 <h3>Website Development</h3>
 <p>Fast, mobile-first business website that turns visitors into customers.</p>
-<div class="svc-price">Starting from <strong>PKR 29,999</strong></div>
-<div class="svc-advance">Sirf 50% advance, baqi delivery par</div>
-<a class="svc-order" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Website%20Development%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="svc-price" data-pk="Starting from <strong>PKR 29,999</strong>" data-intl="Starting from <strong>$149</strong>">Starting from <strong>PKR 29,999</strong></div>
+<div class="svc-advance" data-pk="Sirf 50% advance, baqi delivery par" data-intl="Only 50% advance, balance on delivery">Sirf 50% advance, baqi delivery par</div>
+<button type="button" class="svc-proposal" data-service="Website Development">Get Free Proposal</button>
+<a class="svc-wa-small" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Website%20Development%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
 </div>
 </article>
 <article class="svc-card">
@@ -434,9 +453,10 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 <div class="svc-body">
 <h3>Store Development</h3>
 <p>Complete online store with products, cart and cash-on-delivery checkout — ready to sell.</p>
-<div class="svc-price">Price confirm karein</div>
-<div class="svc-advance">Sirf 50% advance, baqi delivery par</div>
-<a class="svc-order" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Store%20Development%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="svc-price" data-pk="Price confirm karein" data-intl="Confirm price in your free proposal">Price confirm karein</div>
+<div class="svc-advance" data-pk="Sirf 50% advance, baqi delivery par" data-intl="Only 50% advance, balance on delivery">Sirf 50% advance, baqi delivery par</div>
+<button type="button" class="svc-proposal" data-service="Store Development">Get Free Proposal</button>
+<a class="svc-wa-small" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Store%20Development%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
 </div>
 </article>
 <article class="svc-card">
@@ -444,9 +464,10 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 <div class="svc-body">
 <h3>Graphic Designing</h3>
 <p>Logos, brand identity and social media designs — print-ready with source files.</p>
-<div class="svc-price">Starting from <strong>PKR 15,999</strong></div>
-<div class="svc-advance">Sirf 50% advance, baqi delivery par</div>
-<a class="svc-order" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Graphic%20Designing%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="svc-price" data-pk="Starting from <strong>PKR 15,999</strong>" data-intl="Starting from <strong>$79</strong>">Starting from <strong>PKR 15,999</strong></div>
+<div class="svc-advance" data-pk="Sirf 50% advance, baqi delivery par" data-intl="Only 50% advance, balance on delivery">Sirf 50% advance, baqi delivery par</div>
+<button type="button" class="svc-proposal" data-service="Graphic Designing">Get Free Proposal</button>
+<a class="svc-wa-small" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Graphic%20Designing%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
 </div>
 </article>
 <article class="svc-card">
@@ -454,10 +475,11 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 <div class="svc-body">
 <h3>Canva Pro Plans</h3>
 <p>Premium templates, background remover and Magic Studio — activated the same day.</p>
-<div class="svc-plans"><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%207%20Days%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">7 Days — PKR 99</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%201%20Month%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">1 Month — PKR 250</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%206%20Months%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">6 Months — PKR 500</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%201%20Year%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">1 Year — PKR 1,000</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20Lifetime%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Lifetime — PKR 1,500</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20Freelancer%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Freelancer Plan — Price confirm karein</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20School%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">School Plan — Price confirm karein</a></div>
-<div class="svc-price">Starting from <strong>PKR 99</strong> / 7 days</div>
-<div class="svc-advance">Sirf 50% advance, baqi delivery par</div>
-<a class="svc-order" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="svc-plans"><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%207%20Days%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="7 Days — PKR 99" data-intl="7 Days — Confirm price">7 Days — PKR 99</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%201%20Month%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="1 Month — PKR 250" data-intl="1 Month — Confirm price">1 Month — PKR 250</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%206%20Months%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="6 Months — PKR 500" data-intl="6 Months — Confirm price">6 Months — PKR 500</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%201%20Year%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="1 Year — PKR 1,000" data-intl="1 Year — Confirm price">1 Year — PKR 1,000</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20Lifetime%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="Lifetime — PKR 1,500" data-intl="Lifetime — Confirm price">Lifetime — PKR 1,500</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20Freelancer%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="Freelancer Plan — Price confirm karein" data-intl="Freelancer Plan — Confirm price">Freelancer Plan — Price confirm karein</a><a class="svc-chip" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20School%20plan%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener" data-pk="School Plan — Price confirm karein" data-intl="School Plan — Confirm price">School Plan — Price confirm karein</a></div>
+<div class="svc-price" data-pk="Starting from <strong>PKR 99</strong> / 7 days" data-intl="Confirm price in your free proposal">Starting from <strong>PKR 99</strong> / 7 days</div>
+<div class="svc-advance" data-pk="Sirf 50% advance, baqi delivery par" data-intl="Only 50% advance, balance on delivery">Sirf 50% advance, baqi delivery par</div>
+<button type="button" class="svc-proposal" data-service="Canva Pro Plans">Get Free Proposal</button>
+<a class="svc-wa-small" href="https://wa.me/923114917370?text=Assalam-o-Alaikum%21%20Mujhe%20MR%20PRO%20ki%20Canva%20Pro%20service%20order%20karni%20hai.%20Price%20aur%20details%20confirm%20kar%20dein." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
 </div>
 </article>
 </div>
@@ -514,8 +536,8 @@ body.f2-intl .hero,body.f2-intl .ye-banner,body.f2-intl #recentSec,body.f2-intl 
 <footer>
 <div class="cols">
 <div>
-<b>Pro Pakistan</b> — Mobile Accessories Store<br>
-Earbuds, headphones, smart watches, chargers, power banks, speakers, cases, stands &amp; gaming gear. All prices in PKR. Cash on Delivery across Pakistan. Delivery Rs 250, free over Rs 3,000.
+<span data-pk="<b>Pro Pakistan</b> — Mobile Accessories Store<br>Earbuds, headphones, smart watches, chargers, power banks, speakers, cases, stands &amp; gaming gear. All prices in PKR. Cash on Delivery across Pakistan. Delivery Rs 250, free over Rs 3,000." data-intl="<b>MR PRO</b> — Digital Services<br>Websites, online stores, graphic design, QR codes and Canva Pro — for clients worldwide. Prices in USD, free proposal first, only 50% advance."><b>Pro Pakistan</b> — Mobile Accessories Store<br>
+Earbuds, headphones, smart watches, chargers, power banks, speakers, cases, stands &amp; gaming gear. All prices in PKR. Cash on Delivery across Pakistan. Delivery Rs 250, free over Rs 3,000.</span>
 </div>
 <div>
 <b>Help</b><br>
@@ -527,7 +549,7 @@ Earbuds, headphones, smart watches, chargers, power banks, speakers, cases, stan
 <div>
 <b>Contact</b><br>
 Email: <a href="mailto:prostdio.offical@gmail.com">prostdio.offical@gmail.com</a><br>
-Orders are confirmed by phone call.
+<span data-pk="Orders are confirmed by phone call." data-intl="Free proposal first — no payment until you approve the plan.">Orders are confirmed by phone call.</span>
 </div>
 </div>
 <p style="margin-top:16px">© 2026 Pro Pakistan · A store by MR PRO Digital Store (mrproofficial.online) · Prices include all taxes. Product photos are from the supplier listings.</p>
@@ -889,10 +911,10 @@ var F2_BUDGETS=[['b1','Rs 1,000 tak',0,1000],['b2','Rs 1,000 – 2,000',1001,200
 var F2_BTYPES=['Salon','Restaurant / Cafe','Travel Agency','Shop / Store','Academy','Other Business'];
 var F2_SERVICES={
  website:{img:'/assets/svc-website-poster.webp',pk:{t:'Website Development',p:'From PKR 29,999',d:'Aap ke business ki professional website — mobile par fast, WhatsApp order button ke saath. Pehle FREE proposal, phir faisla.'},en:{t:'Website Development',p:'From $149',d:'A professional website for your business — fast on mobile, with a WhatsApp order button. Free proposal first, then you decide.'}},
- store:{img:'/assets/svc-store-poster.webp',pk:{t:'Online Store Development',p:'Price confirm karein',d:'Apni products online bechein, Cash on Delivery system ke saath. FREE proposal mein exact price milegi.'},en:{t:'Online Store Development',p:'Confirm price on WhatsApp',d:'Sell your products online with a complete store and checkout. Exact price in your free proposal.'}},
+ store:{img:'/assets/svc-store-poster.webp',pk:{t:'Online Store Development',p:'Price confirm karein',d:'Apni products online bechein, Cash on Delivery system ke saath. FREE proposal mein exact price milegi.'},en:{t:'Online Store Development',p:'Confirm price in your free proposal',d:'Sell your products online with a complete store and checkout. Exact price in your free proposal.'}},
  design:{img:'/assets/svc-graphic-poster.webp',pk:{t:'Graphic Designing',p:'From PKR 15,999',d:'Logo, posters aur social media designs jo customers ko rokein. Pehle FREE proposal, phir faisla.'},en:{t:'Graphic Designing',p:'From $79',d:'Logo, posters and social media designs that stop the scroll. Free proposal first, then you decide.'}},
- qr:{img:'/assets/svc-qr-poster.webp',pk:{t:'QR Code Generation',p:'Price confirm karein',d:'Menu, payment ya website ke liye QR code — customer scan kare, seedha aap tak pohche.'},en:{t:'QR Code Generation',p:'Confirm price on WhatsApp',d:'QR codes for your menu, payments or website — customers scan and reach you instantly.'}},
- canva:{img:'/assets/svc-canva-poster.webp',pk:{t:'Canva Pro',p:'From PKR 99 / 7 days',d:'Khud designs banayein premium templates ke saath. Same-day activation, aap ke apne email par.'},en:{t:'Canva Pro',p:'Confirm price on WhatsApp',d:'Design it yourself with premium templates. Same-day activation on your own email.'}}};
+ qr:{img:'/assets/svc-qr-poster.webp',pk:{t:'QR Code Generation',p:'Price confirm karein',d:'Menu, payment ya website ke liye QR code — customer scan kare, seedha aap tak pohche.'},en:{t:'QR Code Generation',p:'Confirm price in your free proposal',d:'QR codes for your menu, payments or website — customers scan and reach you instantly.'}},
+ canva:{img:'/assets/svc-canva-poster.webp',pk:{t:'Canva Pro',p:'From PKR 99 / 7 days',d:'Khud designs banayein premium templates ke saath. Same-day activation, aap ke apne email par.'},en:{t:'Canva Pro',p:'Confirm price in your free proposal',d:'Design it yourself with premium templates. Same-day activation on your own email.'}}};
 var F2_NEEDS=[['website','Website'],['store','Online Store'],['design','Design / Posters'],['qr','QR Code'],['canva','Canva Pro']];
 var view='pk',use=null,budget=null,btype=null,need=null;
 function $(id){return document.getElementById(id);}
@@ -938,7 +960,8 @@ function showService(){
  var s=F2_SERVICES[need][pk?'pk':'en'];
  var msg=encodeURIComponent(pk?('Assalam-o-Alaikum! Mera business: '+btype+'. Mujhe '+s.t+' chahiye. Free proposal bhej dein.')
   :('Hello MR PRO! My business: '+btype+'. I need '+s.t+'. Please send me a free proposal. Quote me in USD — I am outside Pakistan.'));
- box.innerHTML='<div class="f2-svc"><img src="'+F2_SERVICES[need].img+'" alt="'+esc(s.t)+'" loading="lazy" decoding="async"><div class="b"><h3>'+esc(s.t)+'</h3><div class="f2-price">'+esc(s.p)+'</div><p>'+esc(s.d)+'</p><p><b>'+(pk?'50% advance, baqi delivery par. Pehla step bilkul FREE proposal hai.':'50% advance, balance on delivery. The first step is a completely FREE proposal.')+'</b></p><a class="f2-wa" target="_blank" rel="noopener" href="https://wa.me/923114917370?text='+msg+'">'+(pk?'WhatsApp par Free Proposal Mangwayein':'Get My Free Proposal on WhatsApp')+'</a></div></div>';
+ box.innerHTML='<div class="f2-svc"><img src="'+F2_SERVICES[need].img+'" alt="'+esc(s.t)+'" loading="lazy" decoding="async"><div class="b"><h3>'+esc(s.t)+'</h3><div class="f2-price">'+esc(s.p)+'</div><p>'+esc(s.d)+'</p><p><b>'+(pk?'50% advance, baqi delivery par. Pehla step bilkul FREE proposal hai.':'50% advance, balance on delivery. The first step is a completely FREE proposal.')+'</b></p><button type="button" class="f2-proposal" data-service="'+esc(s.t)+'" data-btype="'+esc(btype)+'">'+(pk?'Get Free Proposal':'Get My Free Proposal')+'</button><a class="svc-wa-small" target="_blank" rel="noopener" href="https://wa.me/923114917370?text='+msg+'">'+(pk?'Prefer WhatsApp? Chat':'Prefer WhatsApp? Chat')+'</a></div></div>';
+ bindProposalButtons(box);
 }
 function renderBizOpts(){
  opts($('f2Btypes'),F2_BTYPES.map(function(t){return[t,t];}),function(v){btype=v;showService();});
@@ -972,7 +995,8 @@ function applyView(v,source){
  $('f2OffersLabel').textContent=pk?'Offers / Deals':'Offers';
  $('f2OffersBox').innerHTML=pk
   ?'<b>WELCOME10</b> — poore order par 10% OFF, koi minimum nahi.<br><b>FREESHIP</b> — Rs 1,500+ order par delivery FREE.<br><b>Rs 3,000+</b> par delivery khud FREE. 2 ya zyada items par extra <b>5% OFF</b> cart mein khud lag jata hai.<br>Year-End Sale 31 Dec tak.'
-  :'<b>Free proposal</b> before you pay anything.<br><b>50% advance</b>, balance only on delivery.<br>Prices in USD for international clients — exact quote confirmed on WhatsApp.';
+  :'<b>Free proposal</b> before you pay anything.<br><b>50% advance</b>, balance only on delivery.<br>Prices in USD for international clients — exact quote in your free proposal.';
+ Array.prototype.forEach.call(document.querySelectorAll('[data-pk]'),function(el){var v=el.getAttribute(pk?'data-pk':'data-intl');if(v!=null)el.innerHTML=v;});
  renderStories();renderBizOpts();showService();
  if(source)$('f2Geo').textContent=source;
 }
@@ -996,6 +1020,78 @@ if(saved==='pk'||saved==='intl'){
 }
 })();
 
+</script>
+
+<div class="prop-overlay" id="propOverlay" role="dialog" aria-modal="true" aria-labelledby="propTitle">
+ <div class="prop-sheet">
+  <button type="button" class="prop-close" id="propClose" aria-label="Close">×</button>
+  <div id="propFormWrap">
+   <h3 id="propTitle">Get Your Free Proposal</h3>
+   <p id="propSub">Tell us about your project — we reply with a clear plan and exact price. No payment now.</p>
+   <form id="propForm" novalidate>
+    <label for="propName">Your name *</label><input id="propName" required autocomplete="name" placeholder="e.g. Ahmed Khan">
+    <label for="propBiz">Business type</label>
+    <select id="propBiz"><option value="">Select…</option><option>Salon / Beauty</option><option>Restaurant / Cafe</option><option>Travel &amp; Tours</option><option>Shop / Retail</option><option>Academy / Education</option><option>Other</option></select>
+    <label for="propService">Service *</label>
+    <select id="propService" required><option value="">Select…</option><option>Website Development</option><option>Store Development</option><option>Graphic Designing</option><option>QR Code Generation</option><option>Canva Pro Plans</option><option>Other / Not sure</option></select>
+    <label for="propBudget">Budget range (optional)</label>
+    <select id="propBudget"><option value="">Prefer not to say</option><option>Under $100</option><option>$100 – $300</option><option>$300 – $1,000</option><option>$1,000+</option><option>Under PKR 25,000</option><option>PKR 25,000 – 75,000</option><option>PKR 75,000+</option></select>
+    <label for="propContact">Email or WhatsApp number *</label><input id="propContact" required autocomplete="email" placeholder="you@email.com or +92…">
+    <label for="propMsg">Your project</label><textarea id="propMsg" rows="3" placeholder="What do you want to build?"></textarea>
+    <p id="propErr" style="color:#b00020;font-weight:700;display:none;margin-top:10px"></p>
+    <button type="submit" class="prop-submit" id="propSubmit">Send — Get My Free Proposal</button>
+    <a class="svc-wa-small" href="https://wa.me/923114917370?text=Hello%20MR%20PRO!%20I%20want%20a%20free%20proposal." target="_blank" rel="noopener">Prefer WhatsApp? Chat</a>
+   </form>
+  </div>
+  <div id="propDone" class="prop-ok" style="display:none">
+   <div class="tick">✅</div><h3>Request received!</h3>
+   <p>Thank you — MR PRO will reply with your free proposal shortly. Shukriya!</p>
+   <button type="button" class="prop-submit" id="propDoneClose">Done</button>
+  </div>
+ </div>
+</div>
+<script>
+function bindProposalButtons(scope){
+ Array.prototype.forEach.call((scope||document).querySelectorAll('.svc-proposal,.f2-proposal'),function(b){
+  if(b._propBound)return;b._propBound=true;
+  b.onclick=function(){openProposal(b.getAttribute('data-service')||'',b.getAttribute('data-btype')||'');};
+ });
+}
+function openProposal(service,btype){
+ var ov=document.getElementById('propOverlay');if(!ov)return;
+ document.getElementById('propFormWrap').style.display='';
+ document.getElementById('propDone').style.display='none';
+ var sel=document.getElementById('propService');
+ if(service){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===service||sel.options[i].value===service){sel.selectedIndex=i;break;}}}
+ if(btype){var bz=document.getElementById('propBiz');for(var j=0;j<bz.options.length;j++){if(bz.options[j].text.indexOf(btype)>-1){bz.selectedIndex=j;break;}}}
+ ov.classList.add('open');document.body.style.overflow='hidden';
+ setTimeout(function(){document.getElementById('propName').focus();},60);
+}
+function closeProposal(){var ov=document.getElementById('propOverlay');if(ov)ov.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('propClose').onclick=closeProposal;
+document.getElementById('propDoneClose').onclick=closeProposal;
+document.getElementById('propOverlay').addEventListener('click',function(e){if(e.target===this)closeProposal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeProposal();});
+bindProposalButtons(document);
+document.getElementById('propForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('propName').value.trim(),
+     biz=document.getElementById('propBiz').value,
+     svc=document.getElementById('propService').value,
+     bud=document.getElementById('propBudget').value,
+     con=document.getElementById('propContact').value.trim(),
+     msg=document.getElementById('propMsg').value.trim(),
+     err=document.getElementById('propErr'),btn=document.getElementById('propSubmit');
+ if(!name||!svc||!con){err.textContent='Please fill name, service and contact.';err.style.display='block';return;}
+ err.style.display='none';btn.disabled=true;btn.textContent='Sending…';
+ var view='pk';try{view=localStorage.getItem('mrpro-view')||'pk';}catch(x){}
+ fetch('https://formsubmit.co/ajax/prostdio.offical@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'MR PRO Free Proposal Request — '+svc,name:name,business_type:biz||'-',service:svc,budget:bud||'-',contact:con,message:msg||'-',visitor_view:view==='intl'?'International (USD)':'Pakistan (PKR)'})})
+ .then(function(r){if(!r.ok)throw new Error('send');return r.json();})
+ .then(function(){document.getElementById('propFormWrap').style.display='none';document.getElementById('propDone').style.display='';})
+ .catch(function(){err.textContent='Could not send right now — please try again, or use the WhatsApp link below.';err.style.display='block';})
+ .finally(function(){btn.disabled=false;btn.textContent='Send — Get My Free Proposal';});
+});
 </script>
 </body>
 </html>
