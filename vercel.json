@@ -10,5 +10,11 @@
       ]
     }
   ],
-  "cleanUrls": false
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/home",
+      "destination": "/home.html"
+    }
+  ]
 }
