@@ -10,12 +10,5 @@
       ]
     }
   ],
-  "cleanUrls": true,
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/store",
-      "permanent": false
-    }
-  ]
+  "cleanUrls": false
 }
