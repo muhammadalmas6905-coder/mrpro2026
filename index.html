@@ -278,6 +278,25 @@ body{color:#fff8e6!important}
 .pw-item img,.row img.ph{border-radius:18px}
 .slide.poster{flex:0 0 min(72vw,430px)}
 .slide.poster img{aspect-ratio:3/4;object-fit:cover;background:#04150f}
+
+/* v33 Zara fix: wow first screen — asal style end par, noscript bahar */
+.hero{min-height:100svh!important;padding:0 16px 22px!important;justify-content:flex-end!important}
+.hero .bg{object-position:50% 28%!important;transition:opacity .45s ease,transform .45s ease}
+.hero .below{position:relative;z-index:5;background:linear-gradient(180deg,transparent,rgba(4,21,15,.92) 38%)!important;margin:0 -16px -22px!important;padding:56px 16px 22px!important;text-shadow:none!important}
+.hero .sub{font-size:17px;line-height:1.45;color:#fff8e6;max-width:34em}
+.hero .cta{margin-top:12px}.hero .cta .btn{min-height:52px;font-size:16px}
+.hero .price-line{margin-top:10px;color:#ffe9b0;font-size:13px}
+.svc-switch{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.svc-switch::-webkit-scrollbar{display:none}
+.svc-switch button{flex:0 0 auto;border:1px solid rgba(255,233,176,.7);background:rgba(4,21,15,.55);color:#fff8e6;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.svc-switch button.on{background:#e8b64c;color:#241a08;border-color:#e8b64c}
+.pw-item img,.row img.ph{border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+@media(max-width:759px){.hero .cta{flex-direction:row!important}.hero .cta .btn{flex:1}}
+
+
+/* v34 Zara fix: switcher poster contain — poora poster, pills nahi chhupti */
+.hero .below{background:linear-gradient(180deg,transparent,rgba(4,21,15,.78) 16%,rgba(4,21,15,.94) 38%)!important}
+.hero .bg.poster{object-fit:contain!important;object-position:center top!important;top:58px!important;bottom:auto!important;height:max(220px,min(44svh,calc(100svh - 420px)))!important}
 </style></head><body><div id="progress"></div>
 <header class="top"><img loading="lazy" decoding="async" src="assets/crown-gold.webp" alt="MR PRO golden crown"><span class="brand">MR <b>PRO</b></span>
 <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#proposal">Free Proposal</a><a class="store-link" href="/store">Store</a></nav></header>
@@ -286,7 +305,7 @@ body{color:#fff8e6!important}
 <h1 class="sr">Website Boom — MR PRO Digital Services</h1><div class="below"><p class="kicker">Digital Services · Skills</p>
 <p class="sub">Aap ke business ke liye extraordinary <span class="rot" id="rot">website</span>, design aur Canva Pro — pehle free proposal, phir kaam. 50% advance, baqi delivery par.</p>
 <div class="cta"><a class="btn gold" href="#proposal">Get Free Proposal</a><a class="btn ghost" href="#services">Services Dekhein</a></div>
-<p class="price-line">Website <b>Rs 29,999 se</b> · Design <b>Rs 15,999 se</b> · Canva Pro <b>Rs 99 se</b> · 50% advance, baqi delivery par</p>
+<div class="svc-switch" role="tablist" aria-label="Service chunein"><button type="button" class="on" data-img="assets/hero-scene-giant.webp" data-word="website" data-fit="cover">Website</button><button type="button" data-img="assets/poster-v30-design.webp" data-word="design" data-fit="contain">Design</button><button type="button" data-img="assets/poster-v30-canva.webp" data-word="Canva Pro" data-fit="contain">Canva Pro</button><button type="button" data-img="assets/poster-v30-store.webp" data-word="online store" data-fit="contain">Store</button><button type="button" data-img="assets/poster-v30-qr.webp" data-word="QR code" data-fit="contain">QR Code</button></div><p class="price-line">Website <b>Rs 29,999 se</b> · Design <b>Rs 15,999 se</b> · Canva Pro <b>Rs 99 se</b> · 50% advance, baqi delivery par</p>
 </div></div>
 
 <div class="marquee" aria-hidden="true"><div><span>Website Development</span><span>Graphic Designing</span><span>Canva Pro</span><span>Store Development</span><span>QR Code Generation</span><span>Website Development</span><span>Graphic Designing</span><span>Canva Pro</span><span>Store Development</span><span>QR Code Generation</span></div></div>
@@ -364,7 +383,7 @@ document.getElementById('pform').addEventListener('submit',async e=>{e.preventDe
 try{const r=await fetch('https://formsubmit.co/ajax/prostdio.offical@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'MR PRO Free Proposal Request',name:document.getElementById('name').value,contact:document.getElementById('contact').value,service:document.getElementById('service').value,message:document.getElementById('msg').value})});
 if(!r.ok)throw 0;s.textContent='Mil gaya! Hum jald rabta karenge.';e.target.reset()}catch(_){s.textContent='Nahi gaya — internet check karke dobara bhejein.'}});
 if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('scrolled',!e.isIntersecting)),{threshold:.35}).observe(document.getElementById('hero'))}else document.body.classList.add('scrolled');
-const words=['website','design','online store','QR code'];let wi=0;setInterval(()=>{wi=(wi+1)%words.length;const r=document.getElementById('rot');r.classList.add('flip');setTimeout(()=>{r.textContent=words[wi];r.classList.remove('flip')},350)},2400);
+/* v34: rotating word switcher ke saath sync — neeche ek state machine */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=document.getElementById('dust'),x=c.getContext('2d');let W,H,ps=[];const rs=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight};rs();addEventListener('resize',rs);for(let i=0;i<42;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.5,s:Math.random()*.00045+.00015});(function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(232,182,76,.75)';ps.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=1;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()});requestAnimationFrame(tick)})()}
 
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
@@ -387,4 +406,23 @@ const carGo=d=>track.scrollBy({left:d*(slides[0].offsetWidth+16),behavior:'smoot
 document.getElementById('carPrev').onclick=()=>carGo(-1);document.getElementById('carNext').onclick=()=>carGo(1);
 track.addEventListener('scroll',()=>{const i=Math.min(slides.length-1,Math.round(track.scrollLeft/(slides[0].offsetWidth+16)));count.textContent=(i+1)+' / '+slides.length},{passive:true});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;const max=track.scrollWidth-track.clientWidth;track.scrollTo({left:track.scrollLeft>=max-10?0:track.scrollLeft+slides[0].offsetWidth+16,behavior:'smooth'})},4200);
+</script><script>
+(function(){
+var btns=[].slice.call(document.querySelectorAll('.svc-switch button'));
+var bg=document.querySelector('.hero .bg'),rot=document.getElementById('rot');
+var cur=0,timer=null,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function select(i){
+  cur=(i+btns.length)%btns.length;var b=btns[cur];
+  btns.forEach(function(x,j){x.classList.toggle('on',j===cur);x.setAttribute('aria-selected',j===cur?'true':'false')});
+  var sw=document.querySelector('.svc-switch');if(sw){var r=sw.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)b.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'nearest'})}
+  if(rot){rot.classList.add('flip');setTimeout(function(){rot.textContent=b.dataset.word;rot.classList.remove('flip')},reduced?0:220)}
+  if(bg&&bg.getAttribute('src')!==b.dataset.img){
+    bg.style.opacity='0';
+    setTimeout(function(){bg.src=b.dataset.img;bg.classList.toggle('poster',b.dataset.fit==='contain');bg.style.opacity='1'},reduced?0:220);
+  }else if(bg){bg.classList.toggle('poster',b.dataset.fit==='contain')}
+}
+function restart(){if(timer)clearInterval(timer);if(!reduced)timer=setInterval(function(){select(cur+1)},3600)}
+btns.forEach(function(b,i){b.addEventListener('click',function(){select(i);restart()})});
+select(0);restart();
+})();
 </script></body></html>
