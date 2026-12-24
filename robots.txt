@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrproofficial.online/sitemap.xml
+Sitemap: https://www.mrproofficial.online/sitemap.xml

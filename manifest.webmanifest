@@ -1,31 +1,19 @@
 {
   "background_color": "#050505",
-  "description": "MR PRO Pakistan — websites that sell, designs that stand out, marketing that grows you. Plus Canva Pro with same-day activation.",
+  "description": "MR PRO Pakistan — website development, graphic designing, Canva Pro, store development, QR codes and logo designing. Plus Pro Pakistan mobile accessories store with Cash on Delivery.",
   "display": "standalone",
   "icons": [
     {
-      "purpose": "any",
-      "sizes": "192x192",
-      "src": "/assets/icon-192.png",
-      "type": "image/png"
-    },
-    {
-      "purpose": "any",
-      "sizes": "512x512",
-      "src": "/assets/icon-512.png",
-      "type": "image/png"
-    },
-    {
-      "purpose": "any",
-      "sizes": "any",
-      "src": "/assets/favicon.svg",
-      "type": "image/svg+xml"
+      "src": "/assets/crown-gold.webp",
+      "sizes": "144x126",
+      "type": "image/webp",
+      "purpose": "any maskable"
     }
   ],
   "lang": "en",
-  "name": "MR PRO — Website Development, Graphic Designing & Social Media Marketing",
-  "scope": "https://mrproofficial.online/",
+  "name": "MR PRO — Website Development, Graphic Designing & Canva Pro Pakistan",
+  "scope": "https://www.mrproofficial.online/",
   "short_name": "MR PRO",
-  "start_url": "https://mrproofficial.online/",
+  "start_url": "https://www.mrproofficial.online/",
   "theme_color": "#0b1020"
 }
