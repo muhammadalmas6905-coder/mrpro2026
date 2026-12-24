@@ -1,6 +1,6 @@
 # MR PRO
 
-> MR PRO is a digital services studio based in Pakistan, founded by Muhammad Almas, serving clients in Pakistan and worldwide. It offers six services — Website Development, Graphic Designing, Canva Pro, Store Development, QR Code Generation and Logo Designing — and runs Pro Pakistan, an online mobile accessories store with Cash on Delivery across Pakistan. Every service project starts with a free proposal: the exact price is confirmed before any payment, work starts with a 50% advance, and the balance is paid on delivery.
+> MR PRO is a digital services studio based in Pakistan, founded by Muhammad Almas, serving clients in Pakistan and worldwide. It offers seven services — Website Development, AI Automation, Graphic Designing, Canva Pro, Store Development, QR Code Generation and Logo Designing — and runs Pro Pakistan, an online mobile accessories store with Cash on Delivery across Pakistan. Every service project starts with a free proposal: the exact price is confirmed before any payment, work starts with a 50% advance, and the balance is paid on delivery.
 
 Website: https://www.mrproofficial.online/
 Store: https://www.mrproofficial.online/store
@@ -11,6 +11,7 @@ Contact: WhatsApp / phone +92 311 4917370 · Email prostdio.offical@gmail.com
 ## Services and starting prices
 
 - Website Development — from PKR 29,999. Fast, mobile-first business websites built to turn visitors into customers and enquiries. Exact price confirmed in a free proposal; 50% advance to start, balance on delivery.
+- AI Automation — Prices: Normal Rs 14,999, Business Rs 29,999, Premium Rs 59,999, Ultimate Rs 99,999.
 - Graphic Designing — from PKR 15,999 in Pakistan; international from USD 79. Posters, social media designs and marketing artwork. 50% advance, balance on delivery.
 - Canva Pro — plans from PKR 99 (see below), same-day activation on the customer's own email.
 - Store Development — online store development with cart and checkout. Exact price confirmed in a free proposal; 50% advance, balance on delivery.
@@ -78,8 +79,8 @@ MR PRO was founded by Muhammad Almas. The studio is based in Pakistan and works 
 
 ## Key pages
 
-- [Home](https://www.mrproofficial.online/): MR PRO — Website Development, Graphic Designing, Canva Pro, Store Development, QR Code Generation and Logo Designing in Pakistan, plus the Pro Pakistan store.
-- [Services and packages](https://www.mrproofficial.online/#services): all six services with Normal, Business, Premium and Ultimate package rows.
+- [Home](https://www.mrproofficial.online/): MR PRO — Website Development, AI Automation, Graphic Designing, Canva Pro, Store Development, QR Code Generation and Logo Designing in Pakistan, plus the Pro Pakistan store.
+- [Services and packages](https://www.mrproofficial.online/#services): all seven services with Normal, Business, Premium and Ultimate package rows.
 - [Free proposal](https://www.mrproofficial.online/#proposal): request a free proposal on WhatsApp.
 - [Store — Pro Pakistan](https://www.mrproofficial.online/store): 197 mobile accessories, Cash on Delivery across Pakistan.
 - [Privacy Policy](https://www.mrproofficial.online/privacy.html): how customer data is handled.
