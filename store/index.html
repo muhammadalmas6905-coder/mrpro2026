@@ -256,7 +256,7 @@ var b6bundle=[];
 function b6RenderRail(max){
   var rail=document.getElementById("boom-rail");
   rail.innerHTML=B6P.filter(function(p){return p.price<=max}).map(function(p){
-    return '<article class="tile"><img loading="lazy" src="'+p.poster+'" alt="MR PRO Official — &#x27;+p — Pro Pakistan Store COD Pakistan"><div class="band"><h3>'+p.name+'</h3><div class="pr">Rs '+b6fmt(p.price)+'</div><div class="row"><a class="buy" href="#p-'+p.id+'">Buy Now · COD</a><button class="add" type="button" data-add="'+p.id+'" aria-label="Bundle mein add karein">+</button></div></div></article>';
+    return '<article class="tile"><img loading="lazy" src="'+p.poster+'" alt="MR PRO Official — '+p.name+' — Pro Pakistan Store COD Pakistan"><div class="band"><h3>'+p.name+'</h3><div class="pr">Rs '+b6fmt(p.price)+'</div><div class="row"><a class="buy" href="#p-'+p.id+'">Buy Now · COD</a><button class="add" type="button" data-add="'+p.id+'" aria-label="Bundle mein add karein">+</button></div></div></article>';
   }).join("");
   rail.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){b6AddBundle(+b.getAttribute("data-add"))})});
 }
@@ -740,7 +740,7 @@ saveCmp();document.querySelectorAll('[data-cmp="'+id+'"]').forEach(b=>{b.classLi
 function renderCmpTray(){const tray=$('#cmpTray');if(!tray)return;const items=[...cmp].map(byId).filter(Boolean);if(!items.length){tray.classList.add('hidden');tray.innerHTML='';return;}
 tray.classList.remove('hidden');tray.innerHTML=`<span class="cmp-names"><b>Compare (${items.length}/3)</b> — ${items.map(p=>esc(p.name)).join(' · ')}</span><button class="cmp-go" type="button" id="cmpGo">Compare now</button><button class="cmp-clear" type="button" id="cmpClear">Clear</button>`;const go=document.getElementById('cmpGo');if(go)go.onclick=openCompare;const cl=document.getElementById('cmpClear');if(cl)cl.onclick=()=>{cmp.clear();saveCmp();document.querySelectorAll('[data-cmp]').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');});};}
 function compareTableHTML(items){const row=(label,fn)=>`<tr><th scope="row">${label}</th>${items.map(p=>`<td>${fn(p)}</td>`).join('')}</tr>`;return `<div class="cmp-table-wrap"><table class="cmp-table">
-    <tr><th scope="row">Product</th>${items.map(p=>`<td><img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><br><b>${esc(p.name)}</b></td>`).join('')}</tr>
+    <tr><th scope="row">Product</th>${items.map(p=>`<td><img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><br><b>${esc(p.name)}</b></td>`).join('')}</tr>
     ${row('Price',p=>`<b style="color:var(--orange);font-size:16px">${fmt(p.pricePkr)}</b>`)}
     ${row('Was',p=>p.compareAtPkr?`<span class="mrp">${fmt(p.compareAtPkr)}</span>`:'—')}
     ${row('Discount',p=>discPct(p)?`−${discPct(p)}%`:'—')}
@@ -757,7 +757,7 @@ fetch('/store/products.json?v=80').then(r=>r.json()).then(d=>{DATA=d;PRODUCTS=d.
 function stockBarHTML(p){const pct=Math.max(5,Math.min(100,Math.round(p.stock/20*100)));return '<div class="stock-bar" role="img" aria-label="'+p.stock+' left in stock"><i style="width:'+pct+'%"></i></div>';}
 function cardHTML(p,opts){const showStockBar=opts&&typeof opts==='object'&&opts.stockBar;const idx=(typeof opts==='number')?opts:(opts&&typeof opts==='object'&&typeof opts.index==='number'?opts.index:99);const imgLoad=idx===0?'loading="eager" fetchpriority="high"':idx<4?'loading="eager"':'loading="lazy"';const off=discPct(p);const freeShip=p.pricePkr>=3000;const imported=p.badge&&p.badge.includes('Imported');return `<article class="card">
     <div class="img-wrap" data-open="${p.id}">
-      <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" ${imgLoad} decoding="async" onerror="imgFallback(this, ${p.id})">
+      <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" ${imgLoad} decoding="async" onerror="imgFallback(this, ${p.id})">
       <button class="wish-btn ${wish.has(p.id)?'on':''}" data-wish="${p.id}" type="button" aria-label="Save to wishlist">♥</button>
       ${(off||p.isNew)?`<span class="card-badges">${off?`<span class="off-badge">-${off}%</span>`:''}${p.isNew?`<span class="new-badge">NEW</span>`:''}</span>`:''}
       ${imported?`<span class="import-badge">Imported · 7–21 days</span>`:''}
@@ -790,7 +790,7 @@ $('#searchInput').addEventListener('input',e=>{query=e.target.value.trim();rende
 priceMin=mn;priceMax=mx;$('#pfLabel').textContent=(mn==null&&mx==null)?'':(mn!=null&&mx!=null)?'Price: '+fmt(mn)+' – '+fmt(mx):(mn!=null?'From '+fmt(mn):'Up to '+fmt(mx));$('#pfClear').classList.toggle('hidden',mn==null&&mx==null);renderGrid();}
 $('#pfMin').addEventListener('input',applyPriceFilter);$('#pfMax').addEventListener('input',applyPriceFilter);$('#pfClear').onclick=()=>{$('#pfMin').value='';$('#pfMax').value='';applyPriceFilter();};document.querySelectorAll('.price-chip').forEach(c=>c.onclick=()=>{const was=c.classList.contains('active');document.querySelectorAll('.price-chip').forEach(x=>x.classList.remove('active'));if(was){$('#pfMin').value='';$('#pfMax').value='';}else{c.classList.add('active');$('#pfMin').value=c.dataset.pmin;$('#pfMax').value=c.dataset.pmax;}applyPriceFilter();if(!was)document.getElementById('products').scrollIntoView({behavior:'smooth'});});['pfMin','pfMax'].forEach(id=>document.getElementById(id).addEventListener('input',()=>document.querySelectorAll('.price-chip').forEach(x=>x.classList.toggle('active',x.dataset.pmin===$('#pfMin').value&&x.dataset.pmax===$('#pfMax').value))));function renderFlash(){const deals=PRODUCTS.filter(p=>p.compareAtPkr).sort((a,b)=>discPct(b)-discPct(a));const rail=$('#flashRail');rail.innerHTML=deals.map(cardHTML).join('');bindCards(rail);}
 function renderDrop(){const p=byId(184);if(!p)return;$('#dropCard').innerHTML=`
-    <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" loading="lazy" onerror="imgFallback(this, ${p.id})">
+    <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" onerror="imgFallback(this, ${p.id})">
     <div>
       <h3>${esc(p.name)}</h3>
       <div class="drop-price">${fmt(p.pricePkr)}</div>
@@ -800,14 +800,14 @@ function renderDrop(){const p=byId(184);if(!p)return;$('#dropCard').innerHTML=`
       <button class="btn btn-white" data-buynow="${p.id}">Buy Now — ${fmt(p.pricePkr)}</button>
     </div>`;bindCards($('#dropCard'));}
 const KITS=[{id:'kit-vlogging',name:'Blogging Kit',items:[222,108,174],note:'K8 mic + selfie tripod + ring light — everything to start blogging.',poster:'kit-vlogging-poster.webp'},{id:'kit-gaming',name:'Gaming Kit',items:[94,178,176],note:'M10 gaming earbuds + wired gaming earphones + RGB phone cooler.',poster:'kit-gaming-poster.webp'},{id:'kit-study',name:'Study Kit',items:[112,143,101,93],note:'Metal stand + GaN fast charger + 240W cable + Air31 earbuds.',poster:'kit-study-poster.webp'},];function kitPrice(k){const sum=k.items.reduce((s,id)=>s+(byId(id)?.pricePkr||0),0);return{sum,price:Math.round(sum*0.95)};}
-function renderKits(){$('#kitGrid').innerHTML=KITS.map(k=>{const{sum,price}=kitPrice(k);return `<div class="kit poster-card"><div class="kit-poster"><img src="${esc('https://www.mrproofficial.online/assets/'+k.poster)}" alt="MR PRO Official — &#x27;+k — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div><h3>${k.name}</h3>
+function renderKits(){$('#kitGrid').innerHTML=KITS.map(k=>{const{sum,price}=kitPrice(k);return `<div class="kit poster-card"><div class="kit-poster"><img src="${esc('https://www.mrproofficial.online/assets/'+k.poster)}" alt="MR PRO Official — ${esc(k.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></div><h3>${k.name}</h3>
       <ul>${k.items.map(id=>`<li>${esc(byId(id)?.name||'')}</li>`).join('')}</ul>
       <p style="font-size:13px;color:var(--muted)">${k.note}</p>
       <div class="kit-total" style="margin-top:10px"><span class="mrp">${fmt(sum)}</span> <b>${fmt(price)}</b> <span class="kit-save">Save 5% — you save ${fmt(sum-price)}</span></div>
       <button class="btn btn-orange" style="width:100%;margin-top:10px" data-kit="${k.id}">Add kit to cart</button>
     </div>`;}).join('');document.querySelectorAll('[data-kit]').forEach(b=>b.onclick=()=>{const k=KITS.find(x=>x.id===b.dataset.kit);const{price}=kitPrice(k);const line=cart.find(l=>l.kind==='kit'&&l.id===k.id);if(line)line.qty++;else cart.push({kind:'kit',id:k.id,name:k.name+' ('+k.items.length+' items)',price,qty:1,image:byId(k.items[0])?.image||''});saveCart();renderCart();toast(k.name+' added to cart');});}
 function renderPickGrid(){const picks=[...PRODUCTS].filter(p=>p.featured||p.isNew).slice(0,12);$('#pickGrid').innerHTML=picks.map(p=>`<div class="pick ${bykSel.has(p.id)?'sel':''}" data-pick="${p.id}">
-    <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="imgFallback(this, ${p.id})">
+    <img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="imgFallback(this, ${p.id})">
     <div><div class="pn">${esc(p.name)}</div><div class="pp">${fmt(p.pricePkr)}</div></div></div>`).join('');document.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{const id=+el.dataset.pick;if(bykSel.has(id))bykSel.delete(id);else{if(bykSel.size>=6){toast('Pick up to 6 items for your kit');return;}bykSel.add(id);}
 renderPickGrid();renderBykSummary();});renderBykSummary();}
 function renderBykSummary(){const items=[...bykSel].map(byId).filter(Boolean);const sum=items.reduce((s,p)=>s+p.pricePkr,0);const price=Math.round(sum*0.95);$('#bykSummary').innerHTML=items.length<3
@@ -822,12 +822,12 @@ function promoChipHTML(t){if(!promo)return '';const saving=t.promoSaving||0;cons
 function removePromo(){promo=null;promoError='';promoTyped='';localStorage.removeItem('pp_promo');renderCart();}
 function deliveryEstimatorHTML(t){if(t.afterDisc===0)return '';const remain=Math.max(0,STORE.freeAbove-t.afterDisc);const pct=Math.min(100,t.afterDisc/STORE.freeAbove*100);const bar=`<div class="freebar"><i style="width:${pct}%"></i></div>`;if(promo?.code==='FREESHIP'&&t.afterDisc>=1500)return `<div style="font-size:13px"><b style="color:var(--green)">✓ FREE delivery with FREESHIP</b> — your order is over Rs 1,500.</div>`+bar;if(remain===0)return `<div style="font-size:13px"><b style="color:var(--green)">✓ Free delivery unlocked</b> — orders over ${fmt(STORE.freeAbove)} ship free.</div>`+bar;return `<div style="font-size:13px">You're <b>${fmt(remain)}</b> away from free delivery (free over ${fmt(STORE.freeAbove)}; delivery fee ${fmt(STORE.deliveryFee)} until then)</div>`+bar;}
 function littleExtraHTML(){const inCart=new Set(cart.filter(l=>l.kind==='product').map(l=>l.id));const picks=PRODUCTS.filter(p=>p.pricePkr<500&&p.stock>0&&!inCart.has(p.id)).slice(0,3);if(!picks.length)return '';return `<div class="little-extra"><h4>Add a Little Extra — under Rs 500</h4>`+picks.map(p=>`
-    <div class="le-row"><img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+    <div class="le-row"><img src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
     <div class="le-n">${esc(p.name)}<div class="le-p">${fmt(p.pricePkr)}</div></div>
     <button type="button" data-extra="${p.id}">Add</button></div>`).join('')+`</div>`;}
 function renderCart(){const body=$('#cartBody'),foot=$('#cartFoot');if(!cart.length){body.innerHTML='<div class="empty">Your cart is empty.<br>Tap “Buy Now” on any product to start shopping.</div>';foot.innerHTML='';return;}
 body.innerHTML=cart.map((l,i)=>`<div class="cart-item">
-    <img src="${esc(l.image)}" alt="MR PRO Official — ${esc(l — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+    <img src="${esc(l.image)}" alt="MR PRO Official — ${esc(l.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
     <div style="flex:1;min-width:0"><div class="ci-n">${esc(l.name)}</div><div class="ci-p">${fmt(l.price)}</div>
       <span class="qty"><button type="button" data-dec="${i}" aria-label="Decrease quantity">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="Increase quantity">+</button></span>
     </div>
@@ -918,7 +918,7 @@ $('#stickyBuyBtn').onclick=()=>{if(!stickyBuyState||!$('#productModal').classLis
 const similar=PRODUCTS.filter(x=>x.id!==p.id&&x.categorySlug===p.categorySlug).sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).slice(0,4);const off=discPct(p);const shortDesc=p.description.length>110?p.description.slice(0,110).replace(/\s+\S*$/,'')+'…':p.description;const fbt=PRODUCTS.filter(x=>x.id!==p.id&&x.categorySlug===p.categorySlug&&x.stock>0).sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)).slice(0,2);const fbtItems=p.stock>0?[p,...fbt]:[];const fbtTotal=fbtItems.reduce((s,x)=>s+x.pricePkr,0);const fbtBox=fbtItems.length>=2?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
     <h4 style="font-size:15px;margin-bottom:4px">Frequently bought together</h4>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:6px">Same-category picks that go well with this product — add them all with one tap.</p>
-    ${fbtItems.map((x,i)=>`<div class="fbt-row">${i?'<span class="fbt-plus">+</span>':''}<img src="${esc(x.image)}" alt="MR PRO Official — ${esc(x — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;line-height:1.3">${esc(x.name)}</div><div style="font-size:13px;color:var(--orange);font-weight:800">${fmt(x.pricePkr)}</div></div></div>`).join('')}
+    ${fbtItems.map((x,i)=>`<div class="fbt-row">${i?'<span class="fbt-plus">+</span>':''}<img src="${esc(x.image)}" alt="MR PRO Official — ${esc(x.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;line-height:1.3">${esc(x.name)}</div><div style="font-size:13px;color:var(--orange);font-weight:800">${fmt(x.pricePkr)}</div></div></div>`).join('')}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:13.5px">Total for all ${fbtItems.length}</span><b style="font-size:16px">${fmt(fbtTotal)}</b></div>
     <button class="btn btn-orange" style="width:100%;margin-top:10px" type="button" data-fbt>Add all ${fbtItems.length} to cart — ${fmt(fbtTotal)}</button>
   </div>`:'';const voucherBox=`<div class="voucher-box">
@@ -937,10 +937,10 @@ const similar=PRODUCTS.filter(x=>x.id!==p.id&&x.categorySlug===p.categorySlug).s
     </div>
   </div>`;$('#modalBody').innerHTML=`
     <div class="gal-wrap">
-      <img class="gal-main" id="galMain" src="${esc(p.image)}" alt="MR PRO Official — ${esc(p — Pro Pakistan Store COD Pakistan" loading="eager" decoding="async" onerror="imgFallback(this, ${p.id})">
+      <img class="gal-main" id="galMain" src="${esc(p.image)}" alt="MR PRO Official — ${esc(p.name)} — Pro Pakistan Store COD Pakistan" loading="eager" decoding="async" onerror="imgFallback(this, ${p.id})">
       <span class="gal-count" id="galCount">1 / ${p.images.length}</span>${p.pricePkr>=3000?`<span class="gal-badge">✓ FREE delivery</span>`:''}
     </div>
-    <div class="gal-thumbs">${p.images.map((u,i)=>`<img src="${esc(u)}" class="${i===0?'sel':''}" data-thumb="${i}" alt="MR PRO Official — ${esc(u)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.remove()">`).join('')}</div>
+    <div class="gal-thumbs">${p.images.map((u,i)=>`<img src="${esc(u)}" class="${i===0?'sel':''}" data-thumb="${i}" alt="MR PRO Official — ${esc(p.name)} photo ${i+1} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.remove()">`).join('')}</div>
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:12px">
       <h3 style="font-size:18px;line-height:1.35">${esc(p.name)}</h3>
       <div style="display:flex;gap:6px;flex-shrink:0">
@@ -967,7 +967,7 @@ const similar=PRODUCTS.filter(x=>x.id!==p.id&&x.categorySlug===p.categorySlug).s
     ${voucherBox}
     ${fbtBox}
     ${pdpTrust}
-    ${similar.length?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h4 style="font-size:15px;margin-bottom:4px">You may also like</h4><div class="sim-grid">${similar.map(sp=>`<button class="sim-card" type="button" data-open-sim="${sp.id}"><img src="${esc(sp.image)}" alt="MR PRO Official — ${esc(sp — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div class="sn">${esc(sp.name)}</div><div class="sp">${fmt(sp.pricePkr)}</div></button>`).join('')}</div></div>`:''}
+    ${similar.length?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h4 style="font-size:15px;margin-bottom:4px">You may also like</h4><div class="sim-grid">${similar.map(sp=>`<button class="sim-card" type="button" data-open-sim="${sp.id}"><img src="${esc(sp.image)}" alt="MR PRO Official — ${esc(sp.name)} — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div class="sn">${esc(sp.name)}</div><div class="sp">${fmt(sp.pricePkr)}</div></button>`).join('')}</div></div>`:''}
     ${(p.reviews&&p.reviews.length)?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
       <h4 style="font-size:15px;margin-bottom:4px">Supplier-verified reviews</h4>
       <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Real ratings from our supplier's verified buyers for this product.</p>
@@ -1076,7 +1076,7 @@ function showProducts(){
  if(list.length<3){var extra=all.filter(function(p){return useOf(p).indexOf(use)>=0&&list.indexOf(p)<0;});list=list.concat(extra);}
  list=list.slice(0,3);
  var h='<div class="f2-q">Aap ke liye best 3:</div><div class="f2-cards">'+list.map(function(p){
-  return '<div class="f2-card"><img src="'+esc(p.image)+'" alt="MR PRO Official — &#x27;+esc(p — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async"><div class="b"><h3>'+esc(p.name)+'</h3><div class="f2-price">'+fmt(p.pricePkr)+'</div><div class="f2-cod">Cash on Delivery</div><button type="button" class="f2-buy" data-f2buy="'+p.id+'">Buy Now</button></div></div>';}).join('')+'</div>';
+  return '<div class="f2-card"><img src="'+esc(p.image)+'" alt="MR PRO Official — '+esc(p.name)+' — Pro Pakistan Store COD Pakistan" loading="lazy" decoding="async"><div class="b"><h3>'+esc(p.name)+'</h3><div class="f2-price">'+fmt(p.pricePkr)+'</div><div class="f2-cod">Cash on Delivery</div><button type="button" class="f2-buy" data-f2buy="'+p.id+'">Buy Now</button></div></div>';}).join('')+'</div>';
  if(list.length>=2){var t=+list[0].pricePkr+ +list[1].pricePkr,s=Math.round(t*0.05);
   h+='<div class="f2-bundle">Dono pehle 2 mila kar: <b>'+fmt(t)+'</b> — 2+ items par extra 5% OFF cart mein khud lagta hai, aap ki bachat <b>'+fmt(s)+'</b>, total <b>'+fmt(t-s)+'</b> + delivery. Cash on Delivery.</div>';}
  box.innerHTML=h;
